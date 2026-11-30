@@ -277,35 +277,35 @@
     }
 
     /* ==========================================
-       ZONA MEDIA: 4 BOTONES COMPACTOS RESUMIDOS
+       ZONA MEDIA: 5 BOTONES COMPACTOS (OPCIÓN A)
        ========================================== */
     .center-menu-zone {
       position: absolute;
-      top: 27.5%;
+      top: 25.5%;
       left: 50%;
       transform: translateX(-50%);
-      width: 82%;
-      height: 50.5%;
+      width: 84%;
+      height: 54.0%;
       z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(10px, 1.5dvh, 17px);
+      gap: clamp(7px, 1.05dvh, 13px);
     }
 
     .menu-card-btn {
       position: relative;
       width: 100%;
-      padding: clamp(9px, 1.3dvh, 15px) clamp(14px, 1.8dvh, 22px);
-      border-radius: 20px;
-      border: 3px solid #102a43;
+      padding: clamp(6.5px, 0.95dvh, 12px) clamp(12px, 1.5dvh, 18px);
+      border-radius: 18px;
+      border: 2.8px solid #102a43;
       display: flex;
       align-items: center;
-      gap: clamp(10px, 1.4dvh, 16px);
+      gap: clamp(9px, 1.2dvh, 14px);
       cursor: pointer;
       text-align: left;
-      box-shadow: 0 6px 0 #102a43, 0 10px 16px rgba(16, 42, 67, 0.2);
+      box-shadow: 0 5px 0 #102a43, 0 8px 14px rgba(16, 42, 67, 0.2);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
@@ -315,7 +315,7 @@
 
     .menu-card-btn:active {
       transform: translateY(3px);
-      box-shadow: 0 2px 0 #102a43, 0 5px 10px rgba(16, 42, 67, 0.18);
+      box-shadow: 0 2px 0 #102a43, 0 4px 8px rgba(16, 42, 67, 0.18);
     }
 
     .btn-viaje {
@@ -328,56 +328,61 @@
       color: #ffffff;
     }
 
-    .btn-notaria {
+    .btn-prex {
       background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%);
       color: #102a43;
     }
 
-    .btn-pix {
+    .btn-roaming {
       background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%);
+      color: #ffffff;
+    }
+
+    .btn-clima {
+      background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%);
       color: #ffffff;
     }
 
     .btn-badge-icon {
       flex-shrink: 0;
-      width: clamp(36px, 4.6dvh, 52px);
-      height: clamp(36px, 4.6dvh, 52px);
-      border-radius: 14px;
+      width: clamp(32px, 4.0dvh, 46px);
+      height: clamp(32px, 4.0dvh, 46px);
+      border-radius: 12px;
       background: rgba(255, 255, 255, 0.94);
-      border: 2.5px solid #102a43;
+      border: 2.2px solid #102a43;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(18px, 2.4dvh, 29px);
-      box-shadow: 0 3px 0 rgba(16, 42, 67, 0.25);
+      font-size: clamp(16px, 2.1dvh, 25px);
+      box-shadow: 0 2.5px 0 rgba(16, 42, 67, 0.25);
     }
 
     .btn-text-group {
       flex: 1;
-      padding-right: 1.5em;
+      padding-right: 1.4em;
     }
 
     .btn-title {
-      font-size: clamp(13px, 1.82dvh, 21px);
+      font-size: clamp(12px, 1.62dvh, 19px);
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.12;
       text-transform: uppercase;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
     }
 
     .btn-subtitle {
-      font-size: clamp(9.5px, 1.22dvh, 14px);
+      font-size: clamp(9px, 1.12dvh, 13px);
       font-weight: 600;
-      opacity: 0.93;
-      margin-top: 0.15em;
+      opacity: 0.94;
+      margin-top: 0.12em;
     }
 
     .pointer-hand {
       position: absolute;
-      right: 11px;
-      bottom: -8px;
-      width: clamp(24px, 3.3dvh, 38px);
-      height: clamp(24px, 3.3dvh, 38px);
+      right: 10px;
+      bottom: -7px;
+      width: clamp(22px, 2.9dvh, 34px);
+      height: clamp(22px, 2.9dvh, 34px);
       filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
       animation: tap-hand 1.6s ease-in-out infinite;
       pointer-events: none;
@@ -522,13 +527,18 @@
       color: #ffffff;
     }
 
-    .modal-header.notaria-head {
+    .modal-header.prex-head {
       background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%);
       color: #102a43;
     }
 
-    .modal-header.pix-head {
+    .modal-header.roaming-head {
       background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%);
+      color: #ffffff;
+    }
+
+    .modal-header.clima-head {
+      background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%);
       color: #ffffff;
     }
 
@@ -671,20 +681,74 @@
       color: #102a43;
     }
 
-    .croquis-card {
-      border: 2.5px solid #102a43;
-      border-radius: 14px;
-      background: #f8fafc;
-      padding: 0.65em;
-      text-align: center;
+    /* ==========================================
+       WIDGET CLIMA EN VIVO BALNEÁRIO CAMBORIÚ
+       ========================================== */
+    .weather-live-box {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 3px solid #102a43;
+      border-radius: 16px;
+      padding: 0.8em 0.95em;
+      box-shadow: 0 4px 0 #102a43;
     }
 
-    .croquis-title {
+    .weather-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6em;
+    }
+
+    .weather-temp-big {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(24px, 3.6dvh, 42px);
+      font-weight: 900;
+      color: #ffdf00;
+      line-height: 1;
+    }
+
+    .weather-desc {
       font-weight: 700;
-      font-size: 0.9em;
-      color: #9b1c1c;
-      margin-bottom: 0.35em;
+      font-size: 1.02em;
+    }
+
+    .weather-meta {
+      font-size: 0.88em;
+      opacity: 0.95;
+      margin-top: 0.2em;
+    }
+
+    .weather-forecast-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.35em;
+      margin-top: 0.65em;
+      padding-top: 0.6em;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .forecast-day {
+      background: rgba(16, 42, 67, 0.45);
+      border-radius: 10px;
+      padding: 0.35em 0.2em;
+      text-align: center;
+      font-size: 0.8em;
+    }
+
+    .forecast-day .f-name {
+      font-weight: 700;
+      color: #ffdf00;
       text-transform: uppercase;
+    }
+
+    .forecast-day .f-icon {
+      font-size: 1.35em;
+      margin: 0.12em 0;
+    }
+
+    .forecast-day .f-temps {
+      font-weight: 700;
     }
 
     /* ==========================================
@@ -806,7 +870,7 @@
     </div>
 
     <!-- ==========================================
-         BOTONERA CENTRAL RESUMIDA (4 BOTONES)
+         BOTONERA CENTRAL (5 BOTONES COMPACTOS - OPCIÓN A)
          ========================================== -->
     <section class="center-menu-zone" aria-label="Menú principal de información">
       
@@ -834,24 +898,36 @@
         </svg>
       </button>
 
-      <!-- BOTÓN 3: PERMISO NOTARIAL Y DOCUMENTOS -->
-      <button type="button" class="menu-card-btn btn-notaria" onclick="openModal('modalNotaria')">
-        <div class="btn-badge-icon">📄</div>
+      <!-- BOTÓN 3: APP PREX, PIX Y PRESUPUESTO EN REALES -->
+      <button type="button" class="menu-card-btn btn-prex" onclick="openModal('modalPrex')">
+        <div class="btn-badge-icon">💳</div>
         <div class="btn-text-group">
-          <div class="btn-title">Permiso Notarial & Docs</div>
-          <div class="btn-subtitle">Notaría Puente Alto, horarios, cédula y mapa</div>
+          <div class="btn-title">App PREX, PIX & Reales</div>
+          <div class="btn-subtitle">Cuenta adulto en celu alumno y cuánto dinero llevar</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
         </svg>
       </button>
 
-      <!-- BOTÓN 4: TARJETA PIX Y DINERO EN BRASIL -->
-      <button type="button" class="menu-card-btn btn-pix" onclick="openModal('modalPix')">
-        <div class="btn-badge-icon">💳</div>
+      <!-- BOTÓN 4: ROAMING, CELULAR Y DOCS AL DÍA -->
+      <button type="button" class="menu-card-btn btn-roaming" onclick="openModal('modalRoaming')">
+        <div class="btn-badge-icon">📶</div>
         <div class="btn-text-group">
-          <div class="btn-title">Tarjeta PIX & Dinero</div>
-          <div class="btn-subtitle">Cómo sacarla, reales y dónde obtenerla</div>
+          <div class="btn-title">Roaming & Docs al Día ✅</div>
+          <div class="btn-subtitle">Permisos notariales OK, cédula y datos en Brasil</div>
+        </div>
+        <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
+        </svg>
+      </button>
+
+      <!-- BOTÓN 5: CLIMA EN VIVO Y QUÉ ROPA LLEVAR -->
+      <button type="button" class="menu-card-btn btn-clima" onclick="openModal('modalClima')">
+        <div class="btn-badge-icon">🌤️</div>
+        <div class="btn-text-group">
+          <div class="btn-title">Clima en Vivo Camboriú</div>
+          <div class="btn-subtitle">Temperatura real, humedad, lluvias y tenida ideal</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
@@ -987,103 +1063,44 @@
     </div>
 
     <!-- ==========================================
-         MODAL 3: PERMISO NOTARIAL Y DOCUMENTOS
+         MODAL 3: APP PREX, PIX Y PRESUPUESTO EN REALES
          ========================================== -->
-    <div id="modalNotaria" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalNotaria')">
+    <div id="modalPrex" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPrex')">
       <div class="modal-card">
-        <div class="modal-header notaria-head">
-          <div class="modal-title">📄 Permiso Notarial & Documentos</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalNotaria')" aria-label="Cerrar">✕</button>
+        <div class="modal-header prex-head">
+          <div class="modal-title">💳 App PREX, PIX & Dinero en Reales</div>
+          <button type="button" class="close-modal-btn" onclick="closeModal('modalPrex')" aria-label="Cerrar">✕</button>
         </div>
         <div class="modal-body">
           <div class="info-pill">
-            <strong>1) Lugar del Trámite Notarial</strong>
-            <b>Primera Notaría N° 1 de Puente Alto</b><br>
-            📍 Dirección: <b>Manuel Rodríguez 053, Local 115</b> (Galería Oasis, costado Plaza de Armas Puente Alto) • Tel: 22 266 0966.
-          </div>
-
-          <div class="info-pill warn">
-            <strong>2) Ejecutiva Asignada & Horarios</strong>
-            • Atenderse exclusivamente con <b>Andrea Blanco — Módulo 3</b>.<br>
-            • <b>Lunes a Viernes:</b> 09:00 a 13:00 y 14:00 a 16:30 hrs.<br>
-            • <b>Turno Especial Sábado 14 de Noviembre:</b> 09:00 a 13:00 hrs.
+            <strong>1) ¿Por qué usar la App PREX en Brasil?</strong>
+            <b>PREX Chile</b> es la mejor aplicación para pagar en Brasil: cargas pesos chilenos (CLP) por transferencia bancaria, los conviertes al instante a <b>Reales (BRL)</b> dentro de la app sin comisiones ocultas y pagas directo escaneando <b>códigos QR PIX</b> en playas, kioscos, parques y malls.
           </div>
 
           <div class="info-pill alert">
-            <strong>3) Requisitos y Control en Aeropuerto</strong>
-            • Firma <b>presencial de ambos padres</b> con cédula vigente (entregan 3 copias originales por alumno; revisar nombres y RUT).<br>
-            • <b>Cédula de Identidad:</b> Vigente, en buen estado y con <b>vencimiento mínimo de 6 meses</b> desde el regreso (22 dic 2026).<br>
-            • Tras Policía Internacional, cada alumno entrega su cédula a <b>Carolina Marchant</b> para resguardo y recibe una fotocopia para andar en Camboriú.
-          </div>
-
-          <div class="croquis-card">
-            <div class="croquis-title">🗺️ Referencia rápida: Costado Plaza Puente Alto</div>
-            <svg viewBox="0 0 320 135" style="width:100%; height:auto; border-radius:8px; background:#fff; border:1px solid #cbd5e1;">
-              <rect x="45" y="0" width="22" height="135" fill="#e2e8f0"/>
-              <rect x="253" y="0" width="22" height="135" fill="#e2e8f0"/>
-              <rect x="0" y="68" width="320" height="20" fill="#e2e8f0"/>
-              <rect x="75" y="8" width="170" height="52" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
-              <text x="160" y="32" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="13" font-weight="700" fill="#14532d">PLAZA PUENTE ALTO</text>
-              <text x="160" y="48" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" fill="#166534">🚇 Metro Plaza Puente Alto</text>
-              <text x="160" y="81" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="700" fill="#334155">Calle Manuel Rodríguez</text>
-              <rect x="85" y="94" width="150" height="35" rx="6" fill="#102a43"/>
-              <text x="160" y="109" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#ffdf00">GALERÍA OASIS • LOCAL 115</text>
-              <text x="160" y="122" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" fill="#ffffff">Manuel Rodríguez 053 (Módulo 3)</text>
-              <text x="56" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" fill="#475569" transform="rotate(-90 56 45)">Concha y Toro</text>
-              <text x="264" y="45" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="8" fill="#475569" transform="rotate(-90 264 45)">Balmaceda</text>
-            </svg>
-          </div>
-
-          <div class="action-links">
-            <a href="https://www.google.com/maps/search/?api=1&query=Manuel+Rodriguez+053+Puente+Alto+Chile" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-maps">
-              📍 Abrir Ubicación Exacta en Google Maps
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==========================================
-         MODAL 4: TARJETA PIX Y DINERO EN BRASIL
-         ========================================== -->
-    <div id="modalPix" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPix')">
-      <div class="modal-card">
-        <div class="modal-header pix-head">
-          <div class="modal-title">💳 Tarjeta PIX & Dinero en Brasil</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalPix')" aria-label="Cerrar">✕</button>
-        </div>
-        <div class="modal-body">
-          <div class="info-pill">
-            <strong>1) ¿Qué es PIX y por qué llevarlo?</strong>
-            <b>PIX</b> es el pago instantáneo con QR oficial de Brasil. Se usa en playas, kioscos, malls y restaurantes, evitando andar con mucho efectivo y cambiando directo de pesos (CLP) a reales (BRL).
+            <strong>2) ¡DATO CLAVE MENORES DE EDAD! (Cómo configurarla)</strong>
+            • <b>PREX no permite abrir cuenta con PIX a menores de 18 años.</b><br>
+            • <b>Solución para el viaje:</b> Un adulto (apoderado/a) descarga <b>PREX</b>, crea la cuenta a su nombre con su cédula vigente, activa la opción <b>Prex Brasil / PIX</b> e <b>inicia sesión con esa cuenta en el celular del alumno</b>.<br>
+            • Si piden además la <b>tarjeta física Mastercard Prex</b> (envío a domicilio en días hábiles), el alumno queda con doble respaldo y el apoderado le puede recargar saldo desde Chile en segundos. Al pagar con tarjeta física en datafono, elegir siempre <b>"CRÉDITO"</b>.
           </div>
 
           <div class="info-pill success">
-            <strong>2) Cómo sacarla desde Chile (App + Tarjeta Física)</strong>
-            • Descarga una app chilena con PIX en Brasil (<b>Tenpo, Mercado Pago, Prex o Global66</b>).<br>
-            • Para menores de 18 años, el <b>apoderado autoriza desde su celular</b> con ambas cédulas vigentes.<br>
-            • Pide la <b>tarjeta física</b> con envío a domicilio (3 a 5 días hábiles) para tener respaldo sin internet y activa el <b>"Uso Internacional"</b> 48 horas antes de volar.
-          </div>
-
-          <div class="info-pill alert">
-            <strong>3) Regla de Oro del Protocolo (¡Ojo con Comisiones!)</strong>
-            • <b>Comprar Reales en Chile</b> antes del viaje (cada alumno cuida su dinero).<br>
-            • Al pagar con tarjeta en Brasil, elegir siempre modalidad <b>"CRÉDITO"</b> (el protocolo advierte evitar débito tradicional porque cobra comisiones internacionales mucho más altas).<br>
-            • Contratar un <b>plan Roaming de datos</b> para mantener comunicación y poder escanear códigos QR PIX.
+            <strong>3) ¿Cuánto dinero llevar? (Propuesta en Reales BRL)</strong>
+            Como casi todo está pagado por <b>Turismo Rai Trai</b> (hotel, desayunos, almuerzos, cenas, traslados, parques y entradas a fiestas), el dinero personal es solo para gastos extra:<br>
+            • <b>Efectivo en Reales (100 a 200 BRL):</b> Llevar poco efectivo desde Chile y <b>en billetes chicos</b> (5, 10, 20 y 50 reales) para compras puntuales.<br>
+            • <b>En App PREX / Prepago (~300 BRL):</b> Ideal para pagar cómodo con QR PIX sin andar con efectivo encima.
           </div>
 
           <div class="info-pill warn">
-            <strong>4) Puntos Presenciales en Puente Alto</strong>
-            • <b>Mall Plaza Tobalaba</b> (Av. Camilo Henríquez 3296): Módulos de tarjetas prepago/retail (Lun a Dom 10:00 a 20:00 hrs).<br>
-            • <b>Centro Puente Alto / Plaza de Armas</b> (Concha y Toro / Manuel Rodríguez): Sucursales bancarias y casas de cambio.
+            <strong>4) ¿En qué gastan los alumnos + Alerta Sanitaria?</strong>
+            • <b>Gastos habituales:</b> Botellas de agua mineral, agua de coco en la playa, fruta, helados y recuerdos.<br>
+            • <b>¡Ojo en las Fiestas (Discos)!</b> La entrada está incluida, pero <b>los bebestibles adentro (jugos, agua, bebidas) son caros</b> y los paga cada alumno.<br>
+            • <b>Salud:</b> Se reitera <b>NO tomar agua de la llave</b> (solo agua embotellada) y <b>NO comprar comida callejera</b>.
           </div>
 
           <div class="action-links">
-            <a href="https://www.google.com/maps/search/?api=1&query=Mall+Plaza+Tobalaba+Puente+Alto+Chile" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-maps">
-              📍 Ver Módulos Mall Plaza Tobalaba (Maps)
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Bancos+Plaza+de+Armas+Puente+Alto+Chile" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-web">
-              🏦 Ver Sucursales Centro Puente Alto (Maps)
+            <a href="https://www.prexcard.cl/" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-web">
+              📲 Descargar / Ver Sitio Oficial PREX Chile
             </a>
           </div>
         </div>
@@ -1091,7 +1108,98 @@
     </div>
 
     <!-- ==========================================
-         MODAL 5: PORTUGUÉS BÁSICO AMPLIADO (32 FRASES CON AUDIO)
+         MODAL 4: ROAMING, CELULAR Y DOCS AL DÍA
+         ========================================== -->
+    <div id="modalRoaming" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalRoaming')">
+      <div class="modal-card">
+        <div class="modal-header roaming-head">
+          <div class="modal-title">📶 Roaming en Brasil & Docs al Día</div>
+          <button type="button" class="close-modal-btn" onclick="closeModal('modalRoaming')" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="info-pill success">
+            <strong>1) Permisos Notariales: ¡TODOS LISTOS Y FIRMADOS! ✅</strong>
+            • Confirmamos que <b>todas las familias del curso ya firmaron sus permisos notariales</b>, así que ese trámite está 100% resuelto.<br>
+            • <b>Recordatorio Aeropuerto:</b> Llevar en el bolso de mano la <b>Cédula de Identidad física vigente</b> (con más de 6 meses de vigencia desde el 22 dic 2026). Tras Policía Internacional, cada alumno entrega su cédula a <b>Carolina Marchant</b> para resguardo y recibe una fotocopia para andar en Camboriú.
+          </div>
+
+          <div class="info-pill warn">
+            <strong>2) ¿Por qué necesitan Roaming de Datos en Brasil?</strong>
+            Además de llamar por teléfono y mantener contacto con sus familias y apoderados acompañantes, <b>tener internet móvil es indispensable para escanear los códigos QR PIX con PREX</b> en la calle o en la playa.
+          </div>
+
+          <div class="info-pill">
+            <strong>3) Convenio Chile – Brasil por Compañía</strong>
+            Por convenio bilateral, los planes postpago chilenos funcionan a tarifa local / con bono incluido, pero <b>deben activarse ANTES de salir de Chile</b>:<br>
+            • <b>Entel:</b> Planes con gigas limitados incluyen bono roaming sin costo (ej. 5 GB); en prepago comprar bolsa Brasil desde $5.000.<br>
+            • <b>Claro (Planes MAX):</b> Usa los datos y minutos de tu plan directo en Brasil sin costo extra.<br>
+            • <b>Movistar:</b> Incluye 1 GB gratis en planes + bolsas <i>Pasaporte Brasil</i> (3 GB / 5 días o 5 GB / 7 días).<br>
+            • <b>WOM:</b> Incluye hasta 1 GB del plan y bolsas <i>Argentina-Brasil</i> en App MiWOM (las bolsas globales no sirven en Brasil).
+          </div>
+
+          <div class="info-pill alert">
+            <strong>4) 3 Pasos Obligatorios Antes de Despegar</strong>
+            1️⃣ Activar el <b>Roaming Internacional</b> en la app o sucursal de tu compañía <b>estando aún en Chile</b>.<br>
+            2️⃣ Al aterrizar en Florianópolis, encender <b>"Itinerancia de datos"</b> en <i>Ajustes &gt; Redes móviles</i>.<br>
+            3️⃣ <b>Tip para llamar:</b> Usar llamadas de voz por <b>WhatsApp</b> (con datos o Wi-Fi del hotel) para hablar sin gastar minutos internacionales.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 5: CLIMA EN VIVO BALNEÁRIO CAMBORIÚ Y QUÉ LLEVAR
+         ========================================== -->
+    <div id="modalClima" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalClima')">
+      <div class="modal-card">
+        <div class="modal-header clima-head">
+          <div class="modal-title">🌤️ Clima en Vivo • Camboriú</div>
+          <button type="button" class="close-modal-btn" onclick="closeModal('modalClima')" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="modal-body">
+          <!-- Widget conectado en vivo a Open-Meteo (Balneário Camboriú) -->
+          <div class="weather-live-box" id="weatherLiveBox">
+            <div class="weather-top-row">
+              <div>
+                <div style="font-size:0.82em; text-transform:uppercase; letter-spacing:1px; opacity:0.9;">📍 Balneário Camboriú • Ahora</div>
+                <div class="weather-desc" id="wCurrentDesc">Consultando satélite...</div>
+                <div class="weather-meta" id="wCurrentMeta">Humedad: --% • Sensación: --°C</div>
+              </div>
+              <div class="weather-temp-big" id="wCurrentTemp">--°C</div>
+            </div>
+            <div class="weather-forecast-grid" id="wForecastGrid">
+              <div class="forecast-day"><div class="f-name">---</div><div class="f-icon">⏳</div><div class="f-temps">--°/--°</div></div>
+              <div class="forecast-day"><div class="f-name">---</div><div class="f-icon">⏳</div><div class="f-temps">--°/--°</div></div>
+              <div class="forecast-day"><div class="f-name">---</div><div class="f-icon">⏳</div><div class="f-temps">--°/--°</div></div>
+              <div class="forecast-day"><div class="f-name">---</div><div class="f-icon">⏳</div><div class="f-temps">--°/--°</div></div>
+              <div class="forecast-day"><div class="f-name">---</div><div class="f-icon">⏳</div><div class="f-temps">--°/--°</div></div>
+            </div>
+          </div>
+
+          <div class="info-pill warn">
+            <strong>1) ¿Cómo es el clima en diciembre? (Muy distinto a Chile)</strong>
+            • <b>Caluroso, húmedo y cambiante:</b> A diferencia del verano seco de Santiago, Camboriú tiene clima subtropical húmedo con máximas de <b>26 °C a 29 °C</b>, sensación térmica cercana a <b>31 °C</b> y humedad alrededor del <b>80 %</b>.<br>
+            • <b>Chaparrones tropicales:</b> Puede amanecer con sol radiante y caer una <b>lluvia tibia pasajera</b> en la tarde (el agua del mar igual está rica, cerca de 24 °C).
+          </div>
+
+          <div class="info-pill success">
+            <strong>2) Cómo preparar la maleta para este clima</strong>
+            • <b>Ropa liviana y respirable:</b> Poleras de algodón/microfibra, shorts, trajes de baño y sandalias.<br>
+            • <b>Capa de lluvia / cortaviento liviano:</b> Indispensable para parques como Beto Carrero o Unipraia si llueve de improviso, y para el aire acondicionado de los buses.<br>
+            • <b>Protección solar:</b> Bloqueador FPS 50+ (el sol subtropical quema incluso con nubes) y calzado que se seque rápido.
+          </div>
+
+          <div class="action-links">
+            <a href="https://www.accuweather.com/es/br/balneario-camboriu/35952/weather-forecast/35952" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-web">
+              🌐 Ver Pronóstico Extendido en AccuWeather
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL 6: PORTUGUÉS BÁSICO AMPLIADO (32 FRASES CON AUDIO)
          ========================================== -->
     <div id="modalPortugues" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPortugues')">
       <div class="modal-card">
@@ -1133,7 +1241,6 @@
       };
 
       imgLoader.onerror = () => {
-        // Si ya no existe el siguiente número, vuelve automáticamente a fondo1.jpg
         if (index > 1) {
           loadSequentialBackground(1);
         }
@@ -1142,7 +1249,6 @@
       imgLoader.src = candidate;
     }
 
-    // Inicia en fondo1.jpg y avanza correlativamente cada 7 segundos (7000 ms)
     loadSequentialBackground(1);
     setInterval(() => {
       loadSequentialBackground(currentBgIndex + 1);
@@ -1159,7 +1265,7 @@
     const iconPause = document.getElementById('iconPause');
 
     let isPlaying = false;
-    let userPaused = false; // Respeta si el usuario apagó la música manualmente
+    let userPaused = false;
     let currentIndex = -1;
 
     function pickRandomTrack(excludeIndex = -1) {
@@ -1191,9 +1297,7 @@
       audio.play().then(() => {
         setMusicUI(true);
         removeAutoUnlockListeners();
-      }).catch(() => {
-        // Si el navegador exige interacción previa, se activará al primer toque
-      });
+      }).catch(() => {});
     }
 
     function removeAutoUnlockListeners() {
@@ -1203,17 +1307,14 @@
     }
 
     function handleFirstInteraction(e) {
-      // Si el primer toque fue directamente en el botón de música, lo maneja su propio click
       if (e.target.closest && e.target.closest('#musicToggle')) return;
       startMusicAuto();
     }
 
-    // Carga pista inicial e intenta iniciar automáticamente
     currentIndex = pickRandomTrack();
     audio.src = playlist[currentIndex];
     startMusicAuto();
 
-    // Respaldo: activa al primer toque en cualquier parte si el navegador bloqueó el autoplay puro
     ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
       document.addEventListener(evt, handleFirstInteraction, { passive: true });
     });
@@ -1261,20 +1362,20 @@
       'Polar dice: no compres comida callejera para cuidar tu guatita 🍔',
       'Polar recuerda: nunca aceptes bebidas de desconocidos ni descuides tu vaso 👀',
 
-      // Documentos, tarjeta PIX y dinero
-      'Polar dice: activa el uso internacional de tu tarjeta PIX antes de volar 💳',
-      'Polar avisa: en Brasil paga siempre como "Crédito", nunca débito 🇧🇷',
-      'Polar recuerda: compra reales en Chile y cuida bien tu plata 💵',
-      'Polar dice: permiso notarial firmado por ambos padres en Puente Alto 📄',
-      'Polar avisa: tu cédula debe tener más de 6 meses de vigencia 🪪',
+      // App PREX, Reales y Roaming
+      'Polar dice: instala la app PREX con la cuenta de tu apoderado para pagar con PIX 💳',
+      'Polar recuerda: lleva 100 a 200 reales en billetes chicos y ~300 en PREX 💵',
+      'Polar avisa: en las discos la entrada está paga, pero las bebidas adentro son caras 🥤',
+      'Polar dice: activa tu Roaming antes de salir de Chile para tener internet y PIX 📶',
+      '¡Permisos notariales 100% firmados! Solo recuerda llevar tu cédula vigente 🪪',
       'Polar recuerda: Terminal 2, Puerta 4, Piso 3 a las 11:45 hrs ✈️',
 
-      // Qué llevar en la maleta
-      'Polar recuerda: lleva bloqueador solar FPS 50+ y aftersun 🧴',
+      // Clima y qué llevar en la maleta
+      'Polar avisa: en Camboriú hace calor húmedo y caen lluvias tibias de verano 🌦️',
+      'Polar recuerda: lleva cortaviento o capa de lluvia liviana y bloqueador FPS 50+ 🧴',
       'Polar dice: lleva toalla de playa de microfibra, se seca súper rápido 🏖️',
       'Polar avisa: marca toda tu ropa y ponle candado a tu maleta 🔒',
       'Polar recuerda: lleva tenida blanca para la Disco Blanco de Blumenau 🤍',
-      'Polar dice: lleva repelente pequeño para llegar y compra uno local allá 🦟',
       'Polar avisa: lleva cargador portátil (power bank) y botella reutilizable 🔋',
 
       // Humor estilo Polar
@@ -1289,7 +1390,7 @@
       '¡Generación 2027, se viene la mejor gira de nuestras vidas! 🎉',
       '¡Falta cada vez menos para subirnos al Barco Pirata! 🏴‍☠️',
       '¡Modo vacaciones activado al 100% en Santa Catarina! ☀️',
-      '¡Dale play a la música y practica tu portugués con Polar! 🎵'
+      '¡Practica tu portugués con Polar antes de subir al avión! 🎵'
     ];
 
     const burstIcons = ['🥥', '🌴', '😎', '☀️', '✈️', '🇧🇷', '🏖️'];
@@ -1362,7 +1463,65 @@
     });
 
     // ==========================================
-    // 3. MINI-DICCIONARIO PORTUGUÉS AMPLIADO (32 FRASES CON AUDIO)
+    // 3. CLIMA EN VIVO DE BALNEÁRIO CAMBORIÚ (OPEN-METEO)
+    // ==========================================
+    function weatherCodeInfo(code) {
+      if (code === 0) return { icon: '☀️', text: 'Despejado y soleado' };
+      if (code <= 3) return { icon: '⛅', text: 'Parcialmente nublado' };
+      if (code <= 48) return { icon: '🌫️', text: 'Neblina costera' };
+      if (code <= 67) return { icon: '🌦️', text: 'Lluvia tropical ligera' };
+      if (code <= 82) return { icon: '🌧️', text: 'Chaparrón de verano' };
+      return { icon: '⛈️', text: 'Tormenta eléctrica' };
+    }
+
+    async function loadCamboriuWeather() {
+      const descEl = document.getElementById('wCurrentDesc');
+      const metaEl = document.getElementById('wCurrentMeta');
+      const tempEl = document.getElementById('wCurrentTemp');
+      const gridEl = document.getElementById('wForecastGrid');
+
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-26.9906&longitude=-48.6348&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FSao_Paulo&forecast_days=5';
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Error clima');
+        const data = await res.json();
+
+        const cur = data.current;
+        const info = weatherCodeInfo(cur.weather_code);
+        tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
+        descEl.textContent = `${info.icon} ${info.text}`;
+        metaEl.textContent = `Humedad: ${cur.relative_humidity_2m}% • Sensación: ${Math.round(cur.apparent_temperature)}°C`;
+
+        const daysShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+        gridEl.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+          const dStr = data.daily.time[i];
+          const dObj = new Date(dStr + 'T12:00:00');
+          const dayName = i === 0 ? 'Hoy' : daysShort[dObj.getDay()];
+          const dInfo = weatherCodeInfo(data.daily.weather_code[i]);
+          const maxT = Math.round(data.daily.temperature_2m_max[i]);
+          const minT = Math.round(data.daily.temperature_2m_min[i]);
+
+          const cell = document.createElement('div');
+          cell.className = 'forecast-day';
+          cell.innerHTML = `
+            <div class="f-name">${dayName}</div>
+            <div class="f-icon">${dInfo.icon}</div>
+            <div class="f-temps">${maxT}°/${minT}°</div>
+          `;
+          gridEl.appendChild(cell);
+        }
+      } catch (err) {
+        tempEl.textContent = '27°C';
+        descEl.textContent = '⛅ Clima Subtropical Húmedo';
+        metaEl.textContent = 'Promedio Dic: Máx 27°C / Mín 21°C • Humedad ~80%';
+      }
+    }
+
+    loadCamboriuWeather();
+
+    // ==========================================
+    // 4. MINI-DICCIONARIO PORTUGUÉS AMPLIADO (32 FRASES CON AUDIO)
     // ==========================================
     const ptData = {
       saludos: [
@@ -1442,7 +1601,7 @@
     renderPtCategory('saludos');
 
     // ==========================================
-    // 4. CRONÓMETRO EN RETROCESO (15 DIC 2026 - 11:00 AM)
+    // 5. CRONÓMETRO EN RETROCESO (15 DIC 2026 - 11:00 AM)
     // ==========================================
     const targetDate = new Date('2026-12-15T11:00:00-03:00').getTime();
 
@@ -1480,10 +1639,13 @@
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // 5. CONTROL DE VENTANAS EMERGENTES (MODALES)
+    // 6. CONTROL DE VENTANAS EMERGENTES (MODALES)
     // ==========================================
     function openModal(modalId) {
       polarBubble.classList.remove('visible');
+      if (modalId === 'modalClima') {
+        loadCamboriuWeather();
+      }
       const modal = document.getElementById(modalId);
       if (modal) modal.classList.add('active');
     }
