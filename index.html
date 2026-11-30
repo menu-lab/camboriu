@@ -548,11 +548,20 @@
     }
 
     .modal-title {
-      font-size: clamp(14.5px, 2.0dvh, 23px);
+      flex: 1;
+      font-size: clamp(14px, 1.95dvh, 22px);
       font-weight: 700;
       line-height: 1.2;
     }
 
+    .modal-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+      flex-shrink: 0;
+    }
+
+    .voice-modal-btn,
     .close-modal-btn {
       flex-shrink: 0;
       width: clamp(32px, 4dvh, 44px);
@@ -562,7 +571,7 @@
       background: #ffffff;
       color: #102a43;
       font-family: 'Fredoka', sans-serif;
-      font-size: clamp(16px, 2.2dvh, 24px);
+      font-size: clamp(15px, 2.0dvh, 22px);
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -571,6 +580,12 @@
       box-shadow: 0 3px 0 #102a43;
     }
 
+    .voice-modal-btn.speaking {
+      background: #ffdf00;
+      animation: pulse-soft 1.4s infinite;
+    }
+
+    .voice-modal-btn:active,
     .close-modal-btn:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #102a43;
@@ -967,7 +982,10 @@
       <div class="modal-card">
         <div class="modal-header viaje-head">
           <div class="modal-title">✈️ Vuelos, Hotel & Itinerario (8 Días)</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalViaje')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalViaje')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalViaje')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="info-pill warn">
@@ -1022,7 +1040,10 @@
       <div class="modal-card">
         <div class="modal-header maleta-head">
           <div class="modal-title">🧳 Maletas, Aeropuerto & Reglas del Curso</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalMaleta')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalMaleta')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalMaleta')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="info-pill">
@@ -1069,7 +1090,10 @@
       <div class="modal-card">
         <div class="modal-header prex-head">
           <div class="modal-title">💳 App PREX, PIX & Dinero en Reales</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalPrex')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalPrex')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalPrex')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="info-pill">
@@ -1114,7 +1138,10 @@
       <div class="modal-card">
         <div class="modal-header roaming-head">
           <div class="modal-title">📶 Roaming en Brasil & Docs al Día</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalRoaming')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalRoaming')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalRoaming')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="info-pill success">
@@ -1154,7 +1181,10 @@
       <div class="modal-card">
         <div class="modal-header clima-head">
           <div class="modal-title">🌤️ Clima en Vivo • Camboriú</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalClima')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalClima')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalClima')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <!-- Widget conectado en vivo a Open-Meteo (Balneário Camboriú) -->
@@ -1205,7 +1235,10 @@
       <div class="modal-card">
         <div class="modal-header pt-head">
           <div class="modal-title">🇧🇷 Portugués Básico • 32 Frases con Audio</div>
-          <button type="button" class="close-modal-btn" onclick="closeModal('modalPortugues')" aria-label="Cerrar">✕</button>
+          <div class="modal-header-actions">
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalPortugues')" aria-label="Escuchar o silenciar resumen" title="Voz resumen">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalPortugues')" aria-label="Cerrar">✕</button>
+          </div>
         </div>
         <div class="modal-body">
           <div class="pt-tabs">
@@ -1294,6 +1327,7 @@
 
     function startMusicAuto() {
       if (isPlaying || userPaused) return;
+      audio.volume = 1.0;
       audio.play().then(() => {
         setMusicUI(true);
         removeAutoUnlockListeners();
@@ -1331,6 +1365,7 @@
       e.stopPropagation();
       if (!isPlaying) {
         userPaused = false;
+        audio.volume = 1.0;
         audio.play().then(() => {
           setMusicUI(true);
           removeAutoUnlockListeners();
@@ -1352,7 +1387,6 @@
     const polarBubble = document.getElementById('polarBubble');
 
     const polarPhrases = [
-      // Seguridad aeropuerto y prohibiciones críticas
       'Polar advierte: ¡cero alcohol ni sustancias en todo el viaje! 🚫',
       'Polar avisa: ¡nada cortopunzante ni cortaúñas en el bolso de mano! ✂️',
       'Polar recuerda: ¡no lleves aerosoles ni cosas inflamables, los botan! ⚠️',
@@ -1362,7 +1396,6 @@
       'Polar dice: no compres comida callejera para cuidar tu guatita 🍔',
       'Polar recuerda: nunca aceptes bebidas de desconocidos ni descuides tu vaso 👀',
 
-      // App PREX, Reales y Roaming
       'Polar dice: instala la app PREX con la cuenta de tu apoderado para pagar con PIX 💳',
       'Polar recuerda: lleva 100 a 200 reales en billetes chicos y ~300 en PREX 💵',
       'Polar avisa: en las discos la entrada está paga, pero las bebidas adentro son caras 🥤',
@@ -1370,7 +1403,6 @@
       '¡Permisos notariales 100% firmados! Solo recuerda llevar tu cédula vigente 🪪',
       'Polar recuerda: Terminal 2, Puerta 4, Piso 3 a las 11:45 hrs ✈️',
 
-      // Clima y qué llevar en la maleta
       'Polar avisa: en Camboriú hace calor húmedo y caen lluvias tibias de verano 🌦️',
       'Polar recuerda: lleva cortaviento o capa de lluvia liviana y bloqueador FPS 50+ 🧴',
       'Polar dice: lleva toalla de playa de microfibra, se seca súper rápido 🏖️',
@@ -1378,14 +1410,12 @@
       'Polar recuerda: lleva tenida blanca para la Disco Blanco de Blumenau 🤍',
       'Polar avisa: lleva cargador portátil (power bank) y botella reutilizable 🔋',
 
-      // Humor estilo Polar
       'Polar ya entrenó para tomar agua de coco todo el día 🥥',
       'Polar no comparte sus papas fritas en la playa 🍟',
       'Polar habla portugués fluido: "Oi, tudo bem, Camboriú" 🐻‍❄️',
       'Polar dice: el que se queda dormido pierde el desayuno del hotel ⏰',
       'Polar está listo para los toboganes de Beto Carrero World 🎢',
 
-      // Entusiasmo gira de estudio
       '¡IV° Medio A Colegio Altazor rumbo a Balneario Camboriú! 🚀',
       '¡Generación 2027, se viene la mejor gira de nuestras vidas! 🎉',
       '¡Falta cada vez menos para subirnos al Barco Pirata! 🏴‍☠️',
@@ -1568,6 +1598,7 @@
 
     function speakPortuguese(text) {
       if (!('speechSynthesis' in window)) return;
+      stopModalNarration();
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'pt-BR';
@@ -1601,7 +1632,125 @@
     renderPtCategory('saludos');
 
     // ==========================================
-    // 5. CRONÓMETRO EN RETROCESO (15 DIC 2026 - 11:00 AM)
+    // 5. VOZ EN OFF AMENA EN ESPAÑOL LATINO NEUTRO AL ABRIR MODALES
+    // ==========================================
+    const modalNarrations = {
+      modalViaje: '¡Hola! Aquí tienes los horarios oficiales de tus vuelos con SKY Airline del quince al veintidós de diciembre, los datos del Hotel Plaza Camboriú y el itinerario completo día por día con Turismo Rai Trai. Te invitamos a leer toda esta información con calma, porque es muy importante y se mantiene actualizada.',
+      modalMaleta: '¡Atención con tu equipaje! Aquí encontrarás los pesos máximos permitidos de veintitrés kilos en bodega y cinco en cabina, los artículos prohibidos en el aeropuerto, el botiquín recomendado y las normas de convivencia del curso. Por favor lee cada punto con mucha atención, ya que esta guía es fundamental y se va actualizando.',
+      modalPrex: '¡Muy importante sobre tu dinero en Brasil! Aquí te explicamos cómo configurar la aplicación PREX con la cuenta de tu apoderado para pagar con código QR PIX, además de la sugerencia de cuánto llevar en reales en billetes chicos y en tarjeta. Te invitamos a leer toda la información con detalle, ya que es clave para tu viaje y se mantiene actualizada.',
+      modalRoaming: '¡Excelentes noticias! Todos los permisos notariales del curso ya están firmados y listos. En esta ventana revisa el resguardo de tu cédula de identidad vigente y los pasos para activar el roaming de datos antes de salir de Chile. Lee toda esta sección con calma, porque es muy importante y se actualiza constantemente.',
+      modalClima: '¡Prepárate para el clima tropical de Camboriú! Aquí puedes ver la temperatura y el pronóstico en vivo, además de consejos sobre la humedad, las lluvias pasajeras de verano y la ropa ideal que debes empacar. Te invitamos a leer toda esta guía con atención, ya que es muy útil y se actualiza en tiempo real.',
+      modalPortugues: '¡Bienvenido a tu guía rápida de portugués! Aquí tienes treinta y dos frases esenciales organizadas por categoría para saludar, pedir comida, pagar con PIX o pedir ayuda, cada una con su pronunciación y audio. Te invitamos a explorar y practicar toda esta información, que siempre se mantiene actualizada para tu viaje.'
+    };
+
+    let selectedLatinVoice = null;
+    let isNarrationSpeaking = false;
+
+    function pickNeutralLatinVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      // Prioriza voces naturales en español latinoamericano neutro (femeninas/amenas primero)
+      const preferredPatterns = [
+        /paulina/i,
+        /dalia/i,
+        /sabina/i,
+        /paloma/i,
+        /camila/i,
+        /google español de estados unidos/i,
+        /google español.*latino/i,
+        /es-MX/i,
+        /es-US/i,
+        /es-419/i,
+        /es-CL/i,
+        /es-CO/i,
+        /es-AR/i
+      ];
+
+      for (const pattern of preferredPatterns) {
+        const match = voices.find(v => pattern.test(v.name) || pattern.test(v.lang));
+        if (match) return match;
+      }
+
+      // Respaldo: cualquier voz en español
+      return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
+    }
+
+    if ('speechSynthesis' in window) {
+      selectedLatinVoice = pickNeutralLatinVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        selectedLatinVoice = pickNeutralLatinVoice();
+      };
+    }
+
+    function updateVoiceButtonsUI(speaking) {
+      isNarrationSpeaking = speaking;
+      document.querySelectorAll('.voice-modal-btn').forEach(btn => {
+        if (speaking) {
+          btn.classList.add('speaking');
+          btn.textContent = '🔇';
+          btn.title = 'Silenciar voz en off';
+        } else {
+          btn.classList.remove('speaking');
+          btn.textContent = '🔊';
+          btn.title = 'Escuchar resumen';
+        }
+      });
+
+      // Baja suavemente la música de fondo mientras habla la voz en off
+      if (isPlaying) {
+        audio.volume = speaking ? 0.14 : 1.0;
+      }
+    }
+
+    function stopModalNarration() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      updateVoiceButtonsUI(false);
+    }
+
+    function speakModalSummary(modalId) {
+      if (!('speechSynthesis' in window)) return;
+      const text = modalNarrations[modalId];
+      if (!text) return;
+
+      stopModalNarration();
+
+      const utter = new SpeechSynthesisUtterance(text);
+      if (!selectedLatinVoice) {
+        selectedLatinVoice = pickNeutralLatinVoice();
+      }
+      if (selectedLatinVoice) {
+        utter.voice = selectedLatinVoice;
+        utter.lang = selectedLatinVoice.lang;
+      } else {
+        utter.lang = 'es-MX';
+      }
+
+      // Ritmo natural, ameno y cálido
+      utter.rate = 0.96;
+      utter.pitch = 1.04;
+      utter.volume = 1.0;
+
+      utter.onstart = () => updateVoiceButtonsUI(true);
+      utter.onend = () => updateVoiceButtonsUI(false);
+      utter.onerror = () => updateVoiceButtonsUI(false);
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleModalNarration(modalId) {
+      if (isNarrationSpeaking) {
+        stopModalNarration();
+      } else {
+        speakModalSummary(modalId);
+      }
+    }
+
+    // ==========================================
+    // 6. CRONÓMETRO EN RETROCESO (15 DIC 2026 - 11:00 AM)
     // ==========================================
     const targetDate = new Date('2026-12-15T11:00:00-03:00').getTime();
 
@@ -1639,7 +1788,7 @@
     setInterval(updateCountdown, 1000);
 
     // ==========================================
-    // 6. CONTROL DE VENTANAS EMERGENTES (MODALES)
+    // 7. CONTROL DE VENTANAS EMERGENTES (MODALES)
     // ==========================================
     function openModal(modalId) {
       polarBubble.classList.remove('visible');
@@ -1647,10 +1796,14 @@
         loadCamboriuWeather();
       }
       const modal = document.getElementById(modalId);
-      if (modal) modal.classList.add('active');
+      if (modal) {
+        modal.classList.add('active');
+        speakModalSummary(modalId);
+      }
     }
 
     function closeModal(modalId) {
+      stopModalNarration();
       const modal = document.getElementById(modalId);
       if (modal) modal.classList.remove('active');
     }
