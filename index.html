@@ -361,23 +361,23 @@
        ========================================== */
     .center-menu-zone {
       position: absolute;
-      top: 25.2%;
+      top: 24.5%;
       left: 50%;
       transform: translateX(-50%);
       width: 84%;
-      height: 50.5%;
+      height: 50.0%;
       z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(6px, 0.9dvh, 11px);
+      gap: clamp(6px, 0.88dvh, 11px);
     }
 
     .menu-card-btn {
       position: relative;
       width: 100%;
-      padding: clamp(6px, 0.85dvh, 11px) clamp(12px, 1.45dvh, 18px);
+      padding: clamp(6px, 0.82dvh, 10.5px) clamp(12px, 1.45dvh, 18px);
       border-radius: 17px;
       border: 2.8px solid #102a43;
       display: flex;
@@ -425,8 +425,8 @@
 
     .btn-badge-icon {
       flex-shrink: 0;
-      width: clamp(31px, 3.85dvh, 44px);
-      height: clamp(31px, 3.85dvh, 44px);
+      width: clamp(31px, 3.8dvh, 44px);
+      height: clamp(31px, 3.8dvh, 44px);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.94);
       border: 2.2px solid #102a43;
@@ -443,7 +443,7 @@
     }
 
     .btn-title {
-      font-size: clamp(11.5px, 1.58dvh, 18.5px);
+      font-size: clamp(11.5px, 1.56dvh, 18.5px);
       font-weight: 700;
       line-height: 1.12;
       text-transform: uppercase;
@@ -451,7 +451,7 @@
     }
 
     .btn-subtitle {
-      font-size: clamp(8.8px, 1.08dvh, 12.8px);
+      font-size: clamp(8.8px, 1.06dvh, 12.8px);
       font-weight: 600;
       opacity: 0.94;
       margin-top: 0.1em;
@@ -474,11 +474,56 @@
     }
 
     /* ==========================================
-       CRONÓMETRO + MENSAJE DINÁMICO DE EXPECTATIVA Y DEBERES
+       CORTINA / CARRUSEL CONTINUO ARRIBA DEL RELOJ
+       ========================================== */
+    .marquee-curtain {
+      position: absolute;
+      bottom: 16.3%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      z-index: 21;
+      background: linear-gradient(90deg, #ffdf00 0%, #ffb703 50%, #ffdf00 100%);
+      border: 3px solid #102a43;
+      border-radius: 16px;
+      padding: 0.42em 0;
+      overflow: hidden;
+      box-shadow: 0 5px 0 #102a43, 0 8px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .canvas-wrapper.flight-day-party .marquee-curtain {
+      background: linear-gradient(90deg, #ff007f 0%, #ffdf00 50%, #00f5d4 100%);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: curtain-scroll 26s linear infinite;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding-right: 3.5em;
+      font-size: clamp(13.5px, 1.95dvh, 23px);
+      font-weight: 700;
+      color: #102a43;
+      letter-spacing: 0.3px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    @keyframes curtain-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================
+       CRONÓMETRO EN RETROCESO (UBICADO MÁS ABAJO)
        ========================================== */
     .countdown-dock {
       position: absolute;
-      bottom: 2.0%;
+      bottom: 1.1%;
       left: 50%;
       transform: translateX(-50%);
       width: 90%;
@@ -487,8 +532,8 @@
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
       border: 3px solid #72efdd;
-      border-radius: 22px;
-      padding: 0.55em 0.85em;
+      border-radius: 20px;
+      padding: 0.48em 0.85em;
       box-shadow: 0 8px 20px rgba(0, 20, 45, 0.45);
       text-align: center;
       color: #ffffff;
@@ -501,12 +546,12 @@
     }
 
     .countdown-title {
-      font-size: clamp(11.5px, 1.72dvh, 20px);
+      font-size: clamp(11px, 1.62dvh, 19px);
       font-weight: 700;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.5px;
       color: #ffdf00;
       text-transform: uppercase;
-      margin-bottom: 0.3em;
+      margin-bottom: 0.25em;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     }
 
@@ -520,13 +565,13 @@
       background: linear-gradient(180deg, #132a46 0%, #071324 100%);
       border: 2px solid rgba(114, 239, 221, 0.45);
       border-radius: 12px;
-      padding: 0.3em 0.2em;
+      padding: 0.28em 0.2em;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
     }
 
     .time-value {
       font-family: 'Orbitron', sans-serif;
-      font-size: clamp(15px, 2.55dvh, 32px);
+      font-size: clamp(15px, 2.45dvh, 30px);
       font-weight: 900;
       color: #ffffff;
       line-height: 1.1;
@@ -534,23 +579,19 @@
     }
 
     .time-label {
-      font-size: clamp(8.5px, 1.15dvh, 13.5px);
+      font-size: clamp(8.5px, 1.12dvh, 13px);
       font-weight: 600;
       color: #72efdd;
       letter-spacing: 1px;
-      margin-top: 0.12em;
+      margin-top: 0.1em;
     }
 
-    .milestone-banner {
-      margin-top: 0.38em;
-      background: rgba(255, 223, 0, 0.16);
-      border: 1.5px solid rgba(255, 223, 0, 0.55);
-      border-radius: 10px;
-      padding: 0.3em 0.55em;
-      font-size: clamp(9px, 1.18dvh, 13.8px);
-      font-weight: 600;
-      line-height: 1.25;
-      color: #fef08a;
+    .flight-subtitle {
+      font-size: clamp(8.5px, 1.12dvh, 13.5px);
+      color: #e0fbfc;
+      margin-top: 0.28em;
+      letter-spacing: 0.5px;
+      opacity: 0.95;
     }
 
     /* ==========================================
@@ -793,7 +834,6 @@
 
     /* ==========================================
        MAQUETA 3D INTERACTIVA DE BALNEÁRIO CAMBORIÚ
-       (PINES CON HITBOX AMPLIADA + PINCH-TO-ZOOM 2 DEDOS)
        ========================================== */
     .map3d-viewport {
       position: relative;
@@ -916,7 +956,6 @@
       background: #38bdf8;
     }
 
-    /* Pines con área táctil amplia (44x44 px) y sin bloqueo de arrastre */
     .pin-3d {
       position: absolute;
       transform: translate(-50%, -50%) translateZ(18px);
@@ -1284,7 +1323,17 @@
 
     </section>
 
-    <!-- Cronómetro + Cintillo Dinámico de Emoción y Deberes Escolares -->
+    <!-- ==========================================
+         CORTINA / CARRUSEL CONTINUO ARRIBA DEL RELOJ
+         ========================================== -->
+    <div class="marquee-curtain" aria-label="Mensajes de emoción y preparación">
+      <div class="marquee-track" id="marqueeTrack">
+        <span class="marquee-item">🔥✈️ ¡Ya solo faltan 2 semanas! Sigamos preparándonos con todo sin descuidar notas, trabajos ni exámenes 📚🎓🇧🇷</span>
+        <span class="marquee-item">🔥✈️ ¡Ya solo faltan 2 semanas! Sigamos preparándonos con todo sin descuidar notas, trabajos ni exámenes 📚🎓🇧🇷</span>
+      </div>
+    </div>
+
+    <!-- Cronómetro hacia atrás ubicado más abajo -->
     <footer class="countdown-dock">
       <div class="countdown-title" id="countdownHeader">✈️ FALTAN PARA EL VUELO</div>
       <div class="countdown-grid">
@@ -1305,7 +1354,7 @@
           <div class="time-label">SEG</div>
         </div>
       </div>
-      <div class="milestone-banner" id="milestoneBanner">🔥 ¡Solo 2 semanas! Preparémonos con todo sin descuidar notas, trabajos ni exámenes 📚</div>
+      <div class="flight-subtitle">15 DE DICIEMBRE 2026 • 11:00 AM</div>
     </footer>
 
     <!-- ==========================================
@@ -1598,7 +1647,6 @@
           </div>
         </div>
         <div class="modal-body">
-          <!-- Escenario 3D manipulable con 1 dedo (rotar) y 2 dedos (pinch zoom) -->
           <div class="map3d-viewport" id="map3dViewport">
             <div class="map3d-hud">
               <div class="map3d-hint">🤏 2 dedos zoom • 👆 Toca pin</div>
@@ -1839,12 +1887,10 @@
     const polarBubble = document.getElementById('polarBubble');
 
     const basePolarPhrases = [
-      // Expectativa y deberes escolares
       '¡Ya solo faltan 2 semanas! Sigamos preparándonos sin descuidar notas, trabajos ni exámenes 📚✈️',
       'Polar recuerda: ¡cumple con tus últimas pruebas y trabajos del colegio para viajar tranquilo! 🎓',
       '¡Qué emoción! Cierra bien el año escolar mientras preparamos la mejor gira a Camboriú 🌟',
 
-      // Seguridad aeropuerto y prohibiciones críticas
       'Polar advierte: ¡cero alcohol ni sustancias en todo el viaje! 🚫',
       'Polar avisa: ¡nada cortopunzante ni cortaúñas en el bolso de mano! ✂️',
       'Polar recuerda: ¡no lleves aerosoles ni cosas inflamables, los botan! ⚠️',
@@ -1854,7 +1900,6 @@
       'Polar dice: no compres comida callejera para cuidar tu guatita 🍔',
       'Polar recuerda: nunca aceptes bebidas de desconocidos ni descuides tu vaso 👀',
 
-      // App PREX, Reales y Roaming
       'Polar dice: instala la app PREX con la cuenta de tu apoderado para pagar con PIX 💳',
       'Polar recuerda: lleva 100 a 200 reales en billetes chicos y ~300 en PREX 💵',
       'Polar avisa: en las discos la entrada está paga, pero las bebidas adentro son caras 🥤',
@@ -1862,7 +1907,6 @@
       '¡Permisos notariales 100% firmados! Solo recuerda llevar tu cédula vigente 🪪',
       'Polar recuerda: Terminal 2, Puerta 4, Piso 3 a las 11:45 hrs ✈️',
 
-      // Clima y qué llevar en la maleta
       'Polar avisa: en Camboriú hace calor húmedo y caen lluvias tibias de verano 🌦️',
       'Polar recuerda: lleva cortaviento o capa de lluvia liviana y bloqueador FPS 50+ 🧴',
       'Polar dice: lleva toalla de playa de microfibra, se seca súper rápido 🏖️',
@@ -1870,7 +1914,6 @@
       'Polar recuerda: lleva tenida blanca para la Disco Blanco de Blumenau 🤍',
       'Polar avisa: lleva cargador portátil (power bank) y botella reutilizable 🔋',
 
-      // Humor estilo Polar
       'Polar ya entrenó para tomar agua de coco todo el día 🥥',
       'Polar no comparte sus papas fritas en la playa 🍟',
       'Polar habla portugués fluido: "Oi, tudo bem, Camboriú" 🐻‍❄️',
@@ -2175,7 +2218,6 @@
 
     // ==========================================
     // 6. MAQUETA 3D INTERACTIVA DE BALNEÁRIO CAMBORIÚ
-    //    (PINES TÁCTILES PRECISOS + PINCH-TO-ZOOM 2 DEDOS)
     // ==========================================
     const map3dSpots = [
       {
@@ -2295,7 +2337,6 @@
         btn.setAttribute('aria-label', spot.title);
         btn.innerHTML = `<span class="pin-3d-visual">${spot.icon}<span class="pin-num-tag">${spot.num}</span></span>`;
 
-        // Respuesta táctil directa y sin interferencia con el arrastre
         btn.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
         });
@@ -2361,7 +2402,6 @@
       applyMapTransform();
     }
 
-    // Gestos táctiles: 1 dedo rota en 3D, 2 dedos en diagonal hacen Pinch-to-Zoom
     let isDraggingMap = false;
     let dragStartX = 0;
     let dragStartY = 0;
@@ -2416,7 +2456,6 @@
       }
     });
 
-    // Soporte mouse para escritorio
     mapViewport.addEventListener('mousedown', (e) => {
       if (e.target.closest('.pin-3d') || e.target.closest('.hud-btn')) return;
       isDraggingMap = true;
@@ -2590,7 +2629,6 @@
 
       utterEs.onend = () => {
         if (session !== narrationSessionId) return;
-        // Pequeña pausa natural antes de repetirlo en portugués brasileño
         setTimeout(() => {
           if (session === narrationSessionId && isAnyModalOpen()) {
             window.speechSynthesis.speak(utterPt);
@@ -2622,7 +2660,7 @@
     }
 
     // ==========================================
-    // 8. CRONÓMETRO EN RETROCESO + MENSAJES DINÁMICOS DE EXPECTATIVA
+    // 8. CRONÓMETRO EN RETROCESO + CORTINA CARRUSEL DINÁMICA
     // ==========================================
     const targetDate = new Date('2026-12-15T11:00:00-03:00').getTime();
     const flightDayStartTs = new Date('2026-12-15T00:00:00-03:00').getTime();
@@ -2632,13 +2670,22 @@
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
     const headerEl = document.getElementById('countdownHeader');
-    const milestoneEl = document.getElementById('milestoneBanner');
+    const marqueeTrackEl = document.getElementById('marqueeTrack');
+    let lastMarqueeText = '';
+
+    function setMarqueeMessage(msg) {
+      if (msg === lastMarqueeText) return;
+      lastMarqueeText = msg;
+      marqueeTrackEl.innerHTML = `
+        <span class="marquee-item">${msg}</span>
+        <span class="marquee-item">${msg}</span>
+      `;
+    }
 
     function updateCountdown() {
       const now = new Date().getTime();
       const distance = targetDate - now;
 
-      // Verifica si ya es el día del vuelo (15 de diciembre 2026)
       if (now >= flightDayStartTs) {
         activateFlightDayCelebration();
       }
@@ -2649,7 +2696,7 @@
         minutesEl.textContent = '00';
         secondsEl.textContent = '00';
         headerEl.textContent = '🎉 ¡HOY VOLAMOS A CAMBORIÚ! 🛫';
-        milestoneEl.textContent = '🥳 ¡Llegó el gran día IV° Medio A! Nos vemos en Terminal 2, Puerta 4 a las 11:45 hrs 🇧🇷';
+        setMarqueeMessage('🥳🎉 ¡LLEGÓ EL GRAN DÍA IV° MEDIO A! ✈️🇧🇷 Nos vemos en Terminal 2, Puerta 4 a las 11:45 hrs • ¡A disfrutar Brasil! 🏖️🎊');
         return;
       }
 
@@ -2663,22 +2710,21 @@
       minutesEl.textContent = String(minutes).padStart(2, '0');
       secondsEl.textContent = String(seconds).padStart(2, '0');
 
-      // Actualiza el mensaje dinámico según cercanía al viaje
       if (days === 0) {
         headerEl.textContent = '🎉 ¡HOY ES EL VUELO A BRASIL! ✈️';
-        milestoneEl.textContent = '🥳 ¡Llegó el día! Documentos en mano, nos vemos en Terminal 2 Puerta 4 a las 11:45 hrs 🇧🇷';
+        setMarqueeMessage('🥳🎉 ¡HOY VOLAMOS A CAMBORIÚ! ✈️ Documentos y cédula en mano • Terminal 2, Puerta 4 a las 11:45 hrs 🇧🇷🏖️');
       } else if (days === 1) {
         headerEl.textContent = '🔥 ¡MAÑANA VOLAMOS A CAMBORIÚ!';
-        milestoneEl.textContent = '🧳 ¡Solo falta 1 día! Revisa tu cédula vigente, maleta lista y descansa bien hoy ✈️';
+        setMarqueeMessage('🚀🔥 ¡MAÑANA DESPEGAMOS A BRASIL! ✈️🧳 Revisa tu cédula vigente, cargador, app PREX y descansa bien hoy 🇧🇷🌴');
       } else if (days <= 6) {
         headerEl.textContent = '🚀 ¡CUENTA REGRESIVA FINAL!';
-        milestoneEl.textContent = `🔥 ¡Faltan ${days} días! Deberes escolares al día y últimos detalles de maleta con tus apoderados 🧳`;
+        setMarqueeMessage(`🔥🎉 ¡FALTAN SOLO ${days} DÍAS PARA BRASIL! ✈️ Deberes escolares al día 📚 y últimos detalles de maleta con tus apoderados 🧳🇧🇷`);
       } else if (days <= 11) {
         headerEl.textContent = '⏳ ¡ÚLTIMA SEMANA ANTES DEL VIAJE!';
-        milestoneEl.textContent = `📚 ¡Solo ${days} días! Cierra con éxito tus últimas pruebas y trabajos para viajar tranquilo 🏖️`;
+        setMarqueeMessage(`⏳🚀 ¡ENTRAMOS EN LA ÚLTIMA SEMANA (${days} DÍAS)! ✈️ Cierra con éxito tus últimas pruebas y trabajos 📚 para disfrutar Camboriú al 100% 🏖️🎉`);
       } else {
         headerEl.textContent = '✈️ FALTAN PARA EL VUELO';
-        milestoneEl.textContent = `🔥 ¡Solo 2 semanas (${days} días)! Preparémonos con emoción sin descuidar notas, trabajos ni exámenes 📚`;
+        setMarqueeMessage(`🔥✈️ ¡YA SOLO FALTAN 2 SEMANAS (${days} DÍAS)! 🇧🇷 Sigamos preparándonos con emoción sin descuidar notas, trabajos ni exámenes 📚🎓🏖️`);
       }
     }
 
