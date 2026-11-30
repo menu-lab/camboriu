@@ -1288,7 +1288,7 @@
     }, 7000);
 
     // ==========================================
-    // 1. SISTEMA DE MÚSICA AUTOMÁTICA + BOTÓN DE APAGADO/ENCENDIDO
+    // 1. SISTEMA DE MÚSICA AUTOMÁTICA + SILENCIO AL ABRIR MODALES
     // ==========================================
     const playlist = ['1.mp3', '2.mp3', '3.mp3'];
 
@@ -1299,6 +1299,7 @@
 
     let isPlaying = false;
     let userPaused = false;
+    let pausedByModal = false;
     let currentIndex = -1;
 
     function pickRandomTrack(excludeIndex = -1) {
@@ -1325,8 +1326,26 @@
       }
     }
 
+    function pauseMusicForModal() {
+      if (isPlaying) {
+        pausedByModal = true;
+        audio.pause();
+        setMusicUI(false);
+      }
+    }
+
+    function resumeMusicAfterModal() {
+      if (pausedByModal && !userPaused) {
+        pausedByModal = false;
+        audio.volume = 1.0;
+        audio.play().then(() => {
+          setMusicUI(true);
+        }).catch(() => {});
+      }
+    }
+
     function startMusicAuto() {
-      if (isPlaying || userPaused) return;
+      if (isPlaying || userPaused || isAnyModalOpen()) return;
       audio.volume = 1.0;
       audio.play().then(() => {
         setMusicUI(true);
@@ -1342,6 +1361,12 @@
 
     function handleFirstInteraction(e) {
       if (e.target.closest && e.target.closest('#musicToggle')) return;
+      // Si el primer toque abre una ventana, dejamos marcada la intención para que suene al cerrarla
+      if (e.target.closest && (e.target.closest('.menu-card-btn') || e.target.closest('.pt-btn'))) {
+        if (!userPaused) pausedByModal = true;
+        removeAutoUnlockListeners();
+        return;
+      }
       startMusicAuto();
     }
 
@@ -1356,7 +1381,7 @@
     audio.addEventListener('ended', () => {
       currentIndex = pickRandomTrack(currentIndex);
       audio.src = playlist[currentIndex];
-      if (!userPaused) {
+      if (!userPaused && !isAnyModalOpen()) {
         audio.play().then(() => setMusicUI(true)).catch(() => {});
       }
     });
@@ -1365,6 +1390,7 @@
       e.stopPropagation();
       if (!isPlaying) {
         userPaused = false;
+        pausedByModal = false;
         audio.volume = 1.0;
         audio.play().then(() => {
           setMusicUI(true);
@@ -1374,6 +1400,7 @@
         });
       } else {
         userPaused = true;
+        pausedByModal = false;
         audio.pause();
         setMusicUI(false);
         removeAutoUnlockListeners();
@@ -1651,7 +1678,6 @@
       const voices = window.speechSynthesis.getVoices();
       if (!voices || voices.length === 0) return null;
 
-      // Prioriza voces naturales en español latinoamericano neutro (femeninas/amenas primero)
       const preferredPatterns = [
         /paulina/i,
         /dalia/i,
@@ -1673,7 +1699,6 @@
         if (match) return match;
       }
 
-      // Respaldo: cualquier voz en español
       return voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
     }
 
@@ -1697,11 +1722,6 @@
           btn.title = 'Escuchar resumen';
         }
       });
-
-      // Baja suavemente la música de fondo mientras habla la voz en off
-      if (isPlaying) {
-        audio.volume = speaking ? 0.14 : 1.0;
-      }
     }
 
     function stopModalNarration() {
@@ -1729,7 +1749,6 @@
         utter.lang = 'es-MX';
       }
 
-      // Ritmo natural, ameno y cálido
       utter.rate = 0.96;
       utter.pitch = 1.04;
       utter.volume = 1.0;
@@ -1792,6 +1811,7 @@
     // ==========================================
     function openModal(modalId) {
       polarBubble.classList.remove('visible');
+      pauseMusicForModal();
       if (modalId === 'modalClima') {
         loadCamboriuWeather();
       }
@@ -1806,6 +1826,7 @@
       stopModalNarration();
       const modal = document.getElementById(modalId);
       if (modal) modal.classList.remove('active');
+      resumeMusicAfterModal();
     }
 
     function closeOnBackdrop(event, modalId) {
