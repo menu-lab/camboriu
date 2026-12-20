@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Gira de Estudio Camboriú 2027 • IV° Medio A - Colegio Altazor</title>
+  <title>¡Bienvenidos de Vuelta! • IV° Medio A - Colegio Altazor</title>
   <!-- FAVICON AUTOMÁTICO INCRUSTADO (POLAR CON LENTES + BRASIL) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23009c3b' stroke='%23102a43' stroke-width='3'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='%23ffdf00'/%3E%3Ccircle cx='18' cy='19' r='6.5' fill='%23ffffff' stroke='%23102a43' stroke-width='3'/%3E%3Ccircle cx='46' cy='19' r='6.5' fill='%23ffffff' stroke='%23102a43' stroke-width='3'/%3E%3Cellipse cx='32' cy='35' rx='21' ry='19' fill='%23ffffff' stroke='%23102a43' stroke-width='3'/%3E%3Crect x='14' y='26' width='16' height='10' rx='3' fill='%23102a43'/%3E%3Crect x='34' y='26' width='16' height='10' rx='3' fill='%23102a43'/%3E%3Cline x1='30' y1='29' x2='34' y2='29' stroke='%23102a43' stroke-width='3'/%3E%3Cellipse cx='32' cy='41' rx='4.5' ry='3' fill='%23102a43'/%3E%3Cpath d='M26 46 Q32 51 38 46' fill='none' stroke='%23102a43' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,6 @@
       font-family: 'Fredoka', sans-serif;
     }
 
-    /* Contenedor maestro estricto 900x1700 con transición suave de fondo */
     .canvas-wrapper {
       position: relative;
       height: 100dvh;
@@ -47,14 +46,10 @@
       box-shadow: 0 0 25px rgba(0, 0, 0, 0.08);
     }
 
-    /* Modo celebración el día del vuelo (15 Dic) */
     .canvas-wrapper.flight-day-party {
       box-shadow: 0 0 38px rgba(255, 223, 0, 0.75), inset 0 0 24px rgba(0, 156, 59, 0.35);
     }
 
-    /* ==========================================
-       EFECTO AMBIENTAL GENÉRICO + CONFETI DE CELEBRACIÓN
-       ========================================== */
     .ambient-particles {
       position: absolute;
       inset: 0;
@@ -82,14 +77,8 @@
     }
 
     @keyframes confetti-fall {
-      0% {
-        transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(var(--drift, 35px), 105dvh, 0) rotateZ(540deg) rotateY(360deg);
-        opacity: 0.85;
-      }
+      0% { transform: translate3d(0, 0, 0) rotateZ(0deg) rotateY(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--drift, 35px), 105dvh, 0) rotateZ(540deg) rotateY(360deg); opacity: 0.85; }
     }
 
     .sun-sparkle {
@@ -143,9 +132,7 @@
       100% { transform: translateY(-75px) rotate(18deg) scale(1.15); opacity: 0; }
     }
 
-    /* ==========================================
-       GLOBO DE CÓMIC DE POLAR
-       ========================================== */
+    /* GLOBO DE CÓMIC DE POLAR */
     .polar-hotspot {
       position: absolute;
       top: 3.5%;
@@ -216,9 +203,7 @@
       100% { transform: translate(var(--tx), var(--ty)) scale(1.2) rotate(var(--rot)); opacity: 0; }
     }
 
-    /* ==========================================
-       CONTROLES APILADOS VERTICALMENTE (MÚSICA + PT + MAPA 3D DESTACADO)
-       ========================================== */
+    /* CONTROLES SUPERIORES */
     .top-right-tools {
       position: absolute;
       top: 12.2%;
@@ -243,13 +228,8 @@
       transition: transform 0.2s ease, background 0.3s ease;
     }
 
-    .mini-tool-btn:hover {
-      transform: scale(1.08);
-    }
-
-    .mini-tool-btn:active {
-      transform: scale(0.92);
-    }
+    .mini-tool-btn:hover { transform: scale(1.08); }
+    .mini-tool-btn:active { transform: scale(0.92); }
 
     .music-btn {
       background: linear-gradient(135deg, #009c3b 0%, #0077b6 100%);
@@ -264,16 +244,8 @@
       animation: none;
     }
 
-    .music-btn svg {
-      width: 54%;
-      height: 54%;
-      fill: currentColor;
-      display: block;
-    }
-
-    .music-btn.playing svg {
-      animation: note-bounce 1.2s ease-in-out infinite;
-    }
+    .music-btn svg { width: 54%; height: 54%; fill: currentColor; display: block; }
+    .music-btn.playing svg { animation: note-bounce 1.2s ease-in-out infinite; }
 
     .pt-btn {
       background: linear-gradient(135deg, #ffdf00 0%, #009c3b 100%);
@@ -286,10 +258,7 @@
       line-height: 1;
     }
 
-    .pt-btn span.flag {
-      font-size: 1.02em;
-    }
-
+    .pt-btn span.flag { font-size: 1.02em; }
     .pt-btn span.code {
       font-size: 0.6em;
       background: #102a43;
@@ -299,7 +268,6 @@
       margin-top: 1px;
     }
 
-    /* Botón Mapa 3D más grande y pulsante para que destaque */
     .map3d-btn {
       width: clamp(42px, 5.1dvh, 58px);
       height: clamp(42px, 5.1dvh, 58px);
@@ -315,11 +283,7 @@
       animation: pulse-map3d 1.85s infinite;
     }
 
-    .map3d-btn span.icon {
-      font-size: clamp(15px, 1.95dvh, 23px);
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
-    }
-
+    .map3d-btn span.icon { font-size: clamp(15px, 1.95dvh, 23px); filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4)); }
     .map3d-btn span.label3d {
       font-size: clamp(8.5px, 1.05dvh, 12px);
       background: #102a43;
@@ -331,34 +295,15 @@
     }
 
     @keyframes pulse-map3d {
-      0% {
-        transform: scale(1);
-        box-shadow: 0 5px 0 #102a43, 0 0 0 0 rgba(255, 223, 0, 0.85);
-      }
-      50% {
-        transform: scale(1.12);
-        box-shadow: 0 6px 0 #102a43, 0 0 0 10px rgba(255, 223, 0, 0);
-      }
-      100% {
-        transform: scale(1);
-        box-shadow: 0 5px 0 #102a43, 0 0 0 0 rgba(255, 223, 0, 0);
-      }
+      0% { transform: scale(1); box-shadow: 0 5px 0 #102a43, 0 0 0 0 rgba(255, 223, 0, 0.85); }
+      50% { transform: scale(1.12); box-shadow: 0 6px 0 #102a43, 0 0 0 10px rgba(255, 223, 0, 0); }
+      100% { transform: scale(1); box-shadow: 0 5px 0 #102a43, 0 0 0 0 rgba(255, 223, 0, 0); }
     }
 
-    @keyframes pulse-soft {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
-    }
+    @keyframes pulse-soft { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    @keyframes note-bounce { 0%, 100% { transform: rotate(0deg) scale(1); } 30% { transform: rotate(-12deg) scale(1.1); } 70% { transform: rotate(12deg) scale(1.1); } }
 
-    @keyframes note-bounce {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      30% { transform: rotate(-12deg) scale(1.1); }
-      70% { transform: rotate(12deg) scale(1.1); }
-    }
-
-    /* ==========================================
-       ZONA MEDIA: 5 BOTONES COMPACTOS (OPCIÓN A)
-       ========================================== */
+    /* BOTONERA CENTRAL (5 BOTONES) */
     .center-menu-zone {
       position: absolute;
       top: 24.5%;
@@ -389,39 +334,14 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .menu-card-btn:hover {
-      transform: translateY(-2px);
-    }
+    .menu-card-btn:hover { transform: translateY(-2px); }
+    .menu-card-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #102a43, 0 4px 8px rgba(16, 42, 67, 0.18); }
 
-    .menu-card-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #102a43, 0 4px 8px rgba(16, 42, 67, 0.18);
-    }
-
-    .btn-viaje {
-      background: linear-gradient(135deg, #009c3b 0%, #0077b6 100%);
-      color: #ffffff;
-    }
-
-    .btn-maleta {
-      background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
-      color: #ffffff;
-    }
-
-    .btn-prex {
-      background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%);
-      color: #102a43;
-    }
-
-    .btn-roaming {
-      background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%);
-      color: #ffffff;
-    }
-
-    .btn-clima {
-      background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%);
-      color: #ffffff;
-    }
+    .btn-viaje { background: linear-gradient(135deg, #009c3b 0%, #0077b6 100%); color: #ffffff; }
+    .btn-papas { background: linear-gradient(135deg, #ef233c 0%, #d90429 100%); color: #ffffff; }
+    .btn-cuarto { background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%); color: #102a43; }
+    .btn-recibir { background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%); color: #ffffff; }
+    .btn-clima { background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%); color: #ffffff; }
 
     .btn-badge-icon {
       flex-shrink: 0;
@@ -437,11 +357,7 @@
       box-shadow: 0 2.5px 0 rgba(16, 42, 67, 0.25);
     }
 
-    .btn-text-group {
-      flex: 1;
-      padding-right: 1.4em;
-    }
-
+    .btn-text-group { flex: 1; padding-right: 1.4em; }
     .btn-title {
       font-size: clamp(11.5px, 1.56dvh, 18.5px);
       font-weight: 700;
@@ -449,7 +365,6 @@
       text-transform: uppercase;
       letter-spacing: 0.25px;
     }
-
     .btn-subtitle {
       font-size: clamp(8.8px, 1.06dvh, 12.8px);
       font-weight: 600;
@@ -473,9 +388,7 @@
       50% { transform: translate(-3px, -4px) scale(1.1); }
     }
 
-    /* ==========================================
-       CORTINA / CARRUSEL CONTINUO ARRIBA DEL RELOJ
-       ========================================== */
+    /* MARQUEE CONTINUO */
     .marquee-curtain {
       position: absolute;
       bottom: 16.3%;
@@ -498,7 +411,7 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: curtain-scroll 26s linear infinite;
+      animation: curtain-scroll 28s linear infinite;
     }
 
     .marquee-item {
@@ -518,9 +431,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* ==========================================
-       CRONÓMETRO EN RETROCESO (UBICADO MÁS ABAJO)
-       ========================================== */
+    /* CRONÓMETRO EN RETROCESO */
     .countdown-dock {
       position: absolute;
       bottom: 1.1%;
@@ -548,19 +459,14 @@
     .countdown-title {
       font-size: clamp(11px, 1.62dvh, 19px);
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       color: #ffdf00;
       text-transform: uppercase;
       margin-bottom: 0.25em;
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
     }
 
-    .countdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.42em;
-    }
-
+    .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.42em; }
     .time-box {
       background: linear-gradient(180deg, #132a46 0%, #071324 100%);
       border: 2px solid rgba(114, 239, 221, 0.45);
@@ -568,7 +474,6 @@
       padding: 0.28em 0.2em;
       box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
     }
-
     .time-value {
       font-family: 'Orbitron', sans-serif;
       font-size: clamp(15px, 2.45dvh, 30px);
@@ -577,26 +482,10 @@
       line-height: 1.1;
       text-shadow: 0 0 10px rgba(114, 239, 221, 0.65);
     }
+    .time-label { font-size: clamp(8.5px, 1.12dvh, 13px); font-weight: 600; color: #72efdd; letter-spacing: 1px; margin-top: 0.1em; }
+    .flight-subtitle { font-size: clamp(8.5px, 1.12dvh, 13.5px); color: #e0fbfc; margin-top: 0.28em; letter-spacing: 0.5px; opacity: 0.95; }
 
-    .time-label {
-      font-size: clamp(8.5px, 1.12dvh, 13px);
-      font-weight: 600;
-      color: #72efdd;
-      letter-spacing: 1px;
-      margin-top: 0.1em;
-    }
-
-    .flight-subtitle {
-      font-size: clamp(8.5px, 1.12dvh, 13.5px);
-      color: #e0fbfc;
-      margin-top: 0.28em;
-      letter-spacing: 0.5px;
-      opacity: 0.95;
-    }
-
-    /* ==========================================
-       VENTANAS EMERGENTES (MODALES)
-       ========================================== */
+    /* MODALES */
     .modal-overlay {
       position: absolute;
       inset: 0;
@@ -611,14 +500,8 @@
       animation: fade-in 0.22s ease;
     }
 
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    @keyframes fade-in {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .modal-overlay.active { display: flex; }
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 
     .modal-card {
       position: relative;
@@ -634,10 +517,7 @@
       animation: pop-up 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
-    @keyframes pop-up {
-      from { transform: scale(0.88); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes pop-up { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
     .modal-header {
       padding: 0.85em 1.05em;
@@ -648,57 +528,18 @@
       border-bottom: 3px solid #102a43;
     }
 
-    .modal-header.viaje-head {
-      background: linear-gradient(135deg, #009c3b 0%, #0077b6 100%);
-      color: #ffffff;
-    }
+    .modal-header.viaje-head { background: linear-gradient(135deg, #009c3b 0%, #0077b6 100%); color: #ffffff; }
+    .modal-header.papas-head { background: linear-gradient(135deg, #ef233c 0%, #d90429 100%); color: #ffffff; }
+    .modal-header.cuarto-head { background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%); color: #102a43; }
+    .modal-header.recibir-head { background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%); color: #ffffff; }
+    .modal-header.clima-head { background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%); color: #ffffff; }
+    .modal-header.pt-head { background: linear-gradient(135deg, #009c3b 0%, #ffdf00 100%); color: #102a43; }
+    .modal-header.map3d-head { background: linear-gradient(135deg, #009c3b 0%, #023e8a 100%); color: #ffffff; }
 
-    .modal-header.maleta-head {
-      background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
-      color: #ffffff;
-    }
+    .modal-title { flex: 1; font-size: clamp(14px, 1.95dvh, 22px); font-weight: 700; line-height: 1.2; }
+    .modal-header-actions { display: flex; align-items: center; gap: 0.4em; flex-shrink: 0; }
 
-    .modal-header.prex-head {
-      background: linear-gradient(135deg, #ffdf00 0%, #ffb703 100%);
-      color: #102a43;
-    }
-
-    .modal-header.roaming-head {
-      background: linear-gradient(135deg, #00b4d8 0%, #023e8a 100%);
-      color: #ffffff;
-    }
-
-    .modal-header.clima-head {
-      background: linear-gradient(135deg, #f97316 0%, #0ea5e9 100%);
-      color: #ffffff;
-    }
-
-    .modal-header.pt-head {
-      background: linear-gradient(135deg, #009c3b 0%, #ffdf00 100%);
-      color: #102a43;
-    }
-
-    .modal-header.map3d-head {
-      background: linear-gradient(135deg, #009c3b 0%, #023e8a 100%);
-      color: #ffffff;
-    }
-
-    .modal-title {
-      flex: 1;
-      font-size: clamp(14px, 1.95dvh, 22px);
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .modal-header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.4em;
-      flex-shrink: 0;
-    }
-
-    .voice-modal-btn,
-    .close-modal-btn {
+    .voice-modal-btn, .close-modal-btn {
       flex-shrink: 0;
       width: clamp(32px, 4dvh, 44px);
       height: clamp(32px, 4dvh, 44px);
@@ -716,23 +557,15 @@
       box-shadow: 0 3px 0 #102a43;
     }
 
-    .voice-modal-btn.speaking {
-      background: #ffdf00;
-      animation: pulse-soft 1.4s infinite;
-    }
-
-    .voice-modal-btn:active,
-    .close-modal-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 1px 0 #102a43;
-    }
+    .voice-modal-btn.speaking { background: #ffdf00; animation: pulse-soft 1.4s infinite; }
+    .voice-modal-btn:active, .close-modal-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #102a43; }
 
     .modal-body {
       padding: 0.95em 1.1em;
       overflow-y: auto;
       color: #102a43;
       font-size: clamp(11.5px, 1.58dvh, 17.5px);
-      line-height: 1.42;
+      line-height: 1.44;
       display: flex;
       flex-direction: column;
       gap: 0.7em;
@@ -742,58 +575,19 @@
     .info-pill {
       background: #f0f9ff;
       border-left: 5px solid #0077b6;
-      padding: 0.6em 0.8em;
+      padding: 0.65em 0.85em;
       border-radius: 10px;
     }
+    .info-pill.warn { background: #fffbeb; border-left-color: #d97706; }
+    .info-pill.alert { background: #fef2f2; border-left-color: #dc2626; }
+    .info-pill.success { background: #ecfdf5; border-left-color: #059669; }
+    .info-pill strong { display: block; font-size: 1.03em; margin-bottom: 0.15em; color: #0b2545; }
 
-    .info-pill.warn {
-      background: #fffbeb;
-      border-left-color: #d97706;
-    }
+    .day-list { display: flex; flex-direction: column; gap: 0.45em; margin-top: 0.3em; }
+    .day-row { background: #ffffff; border: 1.5px solid #bae6fd; border-radius: 8px; padding: 0.45em 0.65em; font-size: 0.94em; }
+    .day-row b { color: #0077b6; }
 
-    .info-pill.alert {
-      background: #fef2f2;
-      border-left-color: #dc2626;
-    }
-
-    .info-pill.success {
-      background: #ecfdf5;
-      border-left-color: #059669;
-    }
-
-    .info-pill strong {
-      display: block;
-      font-size: 1.03em;
-      margin-bottom: 0.15em;
-      color: #0b2545;
-    }
-
-    .day-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45em;
-      margin-top: 0.3em;
-    }
-
-    .day-row {
-      background: #ffffff;
-      border: 1.5px solid #bae6fd;
-      border-radius: 8px;
-      padding: 0.45em 0.65em;
-      font-size: 0.94em;
-    }
-
-    .day-row b {
-      color: #0077b6;
-    }
-
-    .action-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5em;
-      margin-top: 0.2em;
-    }
-
+    .action-links { display: flex; flex-direction: column; gap: 0.5em; margin-top: 0.2em; }
     .modal-cta-btn {
       display: flex;
       align-items: center;
@@ -811,30 +605,12 @@
       box-shadow: 0 4px 0 #102a43;
       transition: transform 0.15s ease;
     }
+    .modal-cta-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #102a43; }
+    .cta-maps { background: #ef233c; color: #ffffff; }
+    .cta-web { background: #009c3b; color: #ffffff; }
+    .cta-whatsapp { background: #25d366; color: #102a43; }
 
-    .modal-cta-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #102a43;
-    }
-
-    .cta-maps {
-      background: #ef233c;
-      color: #ffffff;
-    }
-
-    .cta-web {
-      background: #009c3b;
-      color: #ffffff;
-    }
-
-    .cta-whatsapp {
-      background: #25d366;
-      color: #102a43;
-    }
-
-    /* ==========================================
-       MAQUETA 3D INTERACTIVA DE BALNEÁRIO CAMBORIÚ
-       ========================================== */
+    /* MAQUETA 3D */
     .map3d-viewport {
       position: relative;
       width: 100%;
@@ -848,372 +624,59 @@
       cursor: grab;
       box-shadow: inset 0 4px 16px rgba(0, 20, 50, 0.35);
     }
+    .map3d-viewport:active { cursor: grabbing; }
+    .map3d-hud { position: absolute; top: 8px; left: 8px; right: 8px; z-index: 30; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+    .map3d-hint { background: rgba(16, 42, 67, 0.88); color: #ffdf00; font-size: clamp(9px, 1.15dvh, 12.5px); font-weight: 700; padding: 4px 8px; border-radius: 10px; border: 1.5px solid rgba(255, 255, 255, 0.35); }
+    .map3d-controls { display: flex; gap: 4px; pointer-events: auto; }
+    .hud-btn { background: #ffffff; color: #102a43; border: 2px solid #102a43; border-radius: 9px; padding: 3px 8px; font-family: 'Fredoka', sans-serif; font-size: clamp(10px, 1.25dvh, 14px); font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 #102a43; }
+    .hud-btn:active { transform: translateY(2px); box-shadow: none; }
+    .map3d-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; }
+    .map3d-board { position: relative; width: 310px; height: 310px; transform-style: preserve-3d; transition: transform 0.22s ease-out; border-radius: 26px; box-shadow: 0 18px 0 #075985, 0 26px 35px rgba(0, 0, 0, 0.45); }
+    .map3d-board.dragging { transition: none; }
+    .map3d-svg { width: 100%; height: 100%; display: block; border-radius: 26px; border: 3px solid #102a43; pointer-events: none; }
+    .skyline-3d { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+    .tower-3d { position: absolute; width: 11px; height: 11px; background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%); border: 1.5px solid #102a43; transform-style: preserve-3d; transform: translateZ(14px); box-shadow: 4px 4px 0 rgba(16, 42, 67, 0.35); }
+    .tower-3d::after { content: ''; position: absolute; inset: 2px; background: #38bdf8; }
+    .pin-3d { position: absolute; transform: translate(-50%, -50%) translateZ(18px); z-index: 20; width: 44px; height: 44px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; touch-action: manipulation; }
+    .pin-3d-visual { position: relative; width: 32px; height: 32px; border-radius: 50%; border: 2.5px solid #102a43; background: #ffffff; color: #102a43; font-size: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 #102a43, 0 8px 12px rgba(0, 0, 0, 0.35); transition: transform 0.2s ease, background 0.2s ease; pointer-events: none; }
+    .pin-3d.active { z-index: 28; transform: translate(-50%, -55%) translateZ(30px); }
+    .pin-3d.active .pin-3d-visual { background: #ffdf00; border-color: #ef233c; transform: scale(1.25); box-shadow: 0 5px 0 #ef233c, 0 0 14px #ffdf00; }
+    .pin-num-tag { position: absolute; top: -6px; right: -6px; background: #102a43; color: #ffdf00; font-size: 9px; font-weight: 700; width: 15px; height: 15px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .map-spot-card { background: #f8fafc; border: 2.5px solid #102a43; border-radius: 16px; padding: 0.7em 0.85em; display: flex; flex-direction: column; gap: 0.45em; }
+    .spot-header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.5em; }
+    .spot-badge-day { background: #009c3b; color: #ffffff; font-size: 0.8em; font-weight: 700; padding: 2px 8px; border-radius: 8px; }
+    .spot-nav-btns { display: flex; gap: 0.35em; }
+    .spot-nav-btn { background: #ffdf00; color: #102a43; border: 2px solid #102a43; border-radius: 8px; padding: 2px 9px; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.85em; cursor: pointer; }
 
-    .map3d-viewport:active {
-      cursor: grabbing;
-    }
+    /* CLIMA */
+    .weather-live-box { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); color: #ffffff; border: 3px solid #102a43; border-radius: 16px; padding: 0.8em 0.95em; box-shadow: 0 4px 0 #102a43; }
+    .weather-top-row { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; }
+    .weather-temp-big { font-family: 'Orbitron', sans-serif; font-size: clamp(24px, 3.6dvh, 42px); font-weight: 900; color: #ffdf00; line-height: 1; }
+    .weather-desc { font-weight: 700; font-size: 1.02em; }
+    .weather-meta { font-size: 0.88em; opacity: 0.95; margin-top: 0.2em; }
+    .weather-forecast-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35em; margin-top: 0.65em; padding-top: 0.6em; border-top: 1.5px solid rgba(255, 255, 255, 0.28); }
+    .forecast-day { background: rgba(16, 42, 67, 0.45); border-radius: 10px; padding: 0.35em 0.2em; text-align: center; font-size: 0.8em; }
+    .forecast-day .f-name { font-weight: 700; color: #ffdf00; text-transform: uppercase; }
+    .forecast-day .f-icon { font-size: 1.35em; margin: 0.12em 0; }
+    .forecast-day .f-temps { font-weight: 700; }
 
-    .map3d-hud {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      right: 8px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      pointer-events: none;
-    }
-
-    .map3d-hint {
-      background: rgba(16, 42, 67, 0.88);
-      color: #ffdf00;
-      font-size: clamp(9px, 1.15dvh, 12.5px);
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .map3d-controls {
-      display: flex;
-      gap: 4px;
-      pointer-events: auto;
-    }
-
-    .hud-btn {
-      background: #ffffff;
-      color: #102a43;
-      border: 2px solid #102a43;
-      border-radius: 9px;
-      padding: 3px 8px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(10px, 1.25dvh, 14px);
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 2px 0 #102a43;
-    }
-
-    .hud-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
-
-    .map3d-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform-style: preserve-3d;
-    }
-
-    .map3d-board {
-      position: relative;
-      width: 310px;
-      height: 310px;
-      transform-style: preserve-3d;
-      transition: transform 0.22s ease-out;
-      border-radius: 26px;
-      box-shadow: 0 18px 0 #075985, 0 26px 35px rgba(0, 0, 0, 0.45);
-    }
-
-    .map3d-board.dragging {
-      transition: none;
-    }
-
-    .map3d-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      border-radius: 26px;
-      border: 3px solid #102a43;
-      pointer-events: none;
-    }
-
-    .skyline-3d {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      pointer-events: none;
-    }
-
-    .tower-3d {
-      position: absolute;
-      width: 11px;
-      height: 11px;
-      background: linear-gradient(135deg, #f8fafc 0%, #cbd5e1 100%);
-      border: 1.5px solid #102a43;
-      transform-style: preserve-3d;
-      transform: translateZ(14px);
-      box-shadow: 4px 4px 0 rgba(16, 42, 67, 0.35);
-    }
-
-    .tower-3d::after {
-      content: '';
-      position: absolute;
-      inset: 2px;
-      background: #38bdf8;
-    }
-
-    .pin-3d {
-      position: absolute;
-      transform: translate(-50%, -50%) translateZ(18px);
-      z-index: 20;
-      width: 44px;
-      height: 44px;
-      border: none;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      touch-action: manipulation;
-    }
-
-    .pin-3d-visual {
-      position: relative;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 2.5px solid #102a43;
-      background: #ffffff;
-      color: #102a43;
-      font-size: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 0 #102a43, 0 8px 12px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
-      pointer-events: none;
-    }
-
-    .pin-3d.active {
-      z-index: 28;
-      transform: translate(-50%, -55%) translateZ(30px);
-    }
-
-    .pin-3d.active .pin-3d-visual {
-      background: #ffdf00;
-      border-color: #ef233c;
-      transform: scale(1.25);
-      box-shadow: 0 5px 0 #ef233c, 0 0 14px #ffdf00;
-    }
-
-    .pin-num-tag {
-      position: absolute;
-      top: -6px;
-      right: -6px;
-      background: #102a43;
-      color: #ffdf00;
-      font-size: 9px;
-      font-weight: 700;
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .map-spot-card {
-      background: #f8fafc;
-      border: 2.5px solid #102a43;
-      border-radius: 16px;
-      padding: 0.7em 0.85em;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45em;
-    }
-
-    .spot-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5em;
-    }
-
-    .spot-badge-day {
-      background: #009c3b;
-      color: #ffffff;
-      font-size: 0.8em;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 8px;
-    }
-
-    .spot-nav-btns {
-      display: flex;
-      gap: 0.35em;
-    }
-
-    .spot-nav-btn {
-      background: #ffdf00;
-      color: #102a43;
-      border: 2px solid #102a43;
-      border-radius: 8px;
-      padding: 2px 9px;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.85em;
-      cursor: pointer;
-    }
-
-    /* ==========================================
-       WIDGET CLIMA EN VIVO BALNEÁRIO CAMBORIÚ
-       ========================================== */
-    .weather-live-box {
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      border: 3px solid #102a43;
-      border-radius: 16px;
-      padding: 0.8em 0.95em;
-      box-shadow: 0 4px 0 #102a43;
-    }
-
-    .weather-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6em;
-    }
-
-    .weather-temp-big {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(24px, 3.6dvh, 42px);
-      font-weight: 900;
-      color: #ffdf00;
-      line-height: 1;
-    }
-
-    .weather-desc {
-      font-weight: 700;
-      font-size: 1.02em;
-    }
-
-    .weather-meta {
-      font-size: 0.88em;
-      opacity: 0.95;
-      margin-top: 0.2em;
-    }
-
-    .weather-forecast-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 0.35em;
-      margin-top: 0.65em;
-      padding-top: 0.6em;
-      border-top: 1.5px solid rgba(255, 255, 255, 0.28);
-    }
-
-    .forecast-day {
-      background: rgba(16, 42, 67, 0.45);
-      border-radius: 10px;
-      padding: 0.35em 0.2em;
-      text-align: center;
-      font-size: 0.8em;
-    }
-
-    .forecast-day .f-name {
-      font-weight: 700;
-      color: #ffdf00;
-      text-transform: uppercase;
-    }
-
-    .forecast-day .f-icon {
-      font-size: 1.35em;
-      margin: 0.12em 0;
-    }
-
-    .forecast-day .f-temps {
-      font-weight: 700;
-    }
-
-    /* ==========================================
-       ESTILOS MINI-DICCIONARIO PORTUGUÉS AMPLIADO (4 TABS)
-       ========================================== */
-    .pt-tabs {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.4em;
-    }
-
-    .pt-tab-btn {
-      padding: 0.45em 0.35em;
-      border-radius: 10px;
-      border: 2px solid #102a43;
-      background: #f1f5f9;
-      color: #102a43;
-      font-family: 'Fredoka', sans-serif;
-      font-size: clamp(10.5px, 1.35dvh, 15px);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pt-tab-btn.active {
-      background: #009c3b;
-      color: #ffffff;
-    }
-
-    .pt-phrase-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6em;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-left: 5px solid #009c3b;
-      border-radius: 12px;
-      padding: 0.55em 0.7em;
-    }
-
-    .pt-phrase-info {
-      flex: 1;
-    }
-
-    .pt-word {
-      font-weight: 700;
-      font-size: 1.03em;
-      color: #0b2545;
-    }
-
-    .pt-pron {
-      font-size: 0.84em;
-      color: #0077b6;
-      font-style: italic;
-    }
-
-    .pt-es {
-      font-size: 0.9em;
-      color: #334155;
-      margin-top: 0.1em;
-    }
-
-    .pt-speak-btn {
-      flex-shrink: 0;
-      padding: 0.45em 0.65em;
-      border-radius: 10px;
-      border: 2px solid #102a43;
-      background: #ffdf00;
-      color: #102a43;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      font-size: 0.86em;
-      cursor: pointer;
-      box-shadow: 0 2px 0 #102a43;
-    }
-
-    .pt-speak-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
+    /* PORTUGUÉS */
+    .pt-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.4em; }
+    .pt-tab-btn { padding: 0.45em 0.35em; border-radius: 10px; border: 2px solid #102a43; background: #f1f5f9; color: #102a43; font-family: 'Fredoka', sans-serif; font-size: clamp(10.5px, 1.35dvh, 15px); font-weight: 700; cursor: pointer; }
+    .pt-tab-btn.active { background: #009c3b; color: #ffffff; }
+    .pt-phrase-card { display: flex; align-items: center; justify-content: space-between; gap: 0.6em; background: #f8fafc; border: 2px solid #cbd5e1; border-left: 5px solid #009c3b; border-radius: 12px; padding: 0.55em 0.7em; }
+    .pt-phrase-info { flex: 1; }
+    .pt-word { font-weight: 700; font-size: 1.03em; color: #0b2545; }
+    .pt-pron { font-size: 0.84em; color: #0077b6; font-style: italic; }
+    .pt-es { font-size: 0.9em; color: #334155; margin-top: 0.1em; }
+    .pt-speak-btn { flex-shrink: 0; padding: 0.45em 0.65em; border-radius: 10px; border: 2px solid #102a43; background: #ffdf00; color: #102a43; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 0.86em; cursor: pointer; box-shadow: 0 2px 0 #102a43; }
+    .pt-speak-btn:active { transform: translateY(2px); box-shadow: none; }
   </style>
 </head>
 <body>
 
   <main class="canvas-wrapper" id="mainCanvas">
-    <!-- EFECTO AMBIENTAL GENÉRICO -->
+    <!-- EFECTO AMBIENTAL -->
     <div class="ambient-particles" aria-hidden="true">
       <span class="sun-sparkle" style="top: 18%; left: 46%; animation-delay: 0.2s;"></span>
       <span class="sun-sparkle" style="top: 23%; right: 14%; animation-delay: 1.5s;"></span>
@@ -1227,14 +690,14 @@
       <span class="music-float-note" style="top: 23%; right: 8%; color: #0077b6; animation-delay: 1.6s;">♫</span>
     </div>
 
-    <!-- CAPA DE CONFETI FESTIVO (SE ACTIVA EL DÍA DEL VUELO 15 DIC) -->
+    <!-- CONFETI DÍA DEL REGRESO (22 DIC) -->
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
 
-    <!-- Área táctil + Globo de cómic automático de Polar -->
+    <!-- GLOBO DE CÓMIC DE POLAR -->
     <div class="polar-hotspot" id="polarHotspot" role="button" tabindex="0" aria-label="Tocar a Polar"></div>
-    <div class="polar-speech-bubble" id="polarBubble">¡Ya solo faltan 2 semanas! Sigamos preparándonos sin descuidar notas, trabajos ni exámenes 📚✈️</div>
+    <div class="polar-speech-bubble" id="polarBubble">¡Están viviendo sus últimos días en Camboriú! El martes llegan cansadísimos, pero llenos de historias 💛✈️</div>
 
-    <!-- Controles Apilados Verticalmente: Música, Idioma PT y Mapa 3D Destacado -->
+    <!-- CONTROLES SUPERIORES -->
     <div class="top-right-tools">
       <button id="musicToggle" class="mini-tool-btn music-btn" type="button" aria-label="Reproducir o pausar música" title="Música Brasil">
         <svg id="iconPlay" viewBox="0 0 24 24" aria-hidden="true">
@@ -1256,65 +719,63 @@
       </button>
     </div>
 
-    <!-- ==========================================
-         BOTONERA CENTRAL (5 BOTONES COMPACTOS - OPCIÓN A)
-         ========================================== -->
-    <section class="center-menu-zone" aria-label="Menú principal de información">
-      
-      <!-- BOTÓN 1: VUELOS, HOTEL E ITINERARIO -->
+    <!-- BOTONERA CENTRAL (ENFOQUE APODERADOS & REGRESO) -->
+    <section class="center-menu-zone" aria-label="Menú principal de regreso">
+
+      <!-- BOTÓN 1: VUELO DE REGRESO E ITINERARIO -->
       <button type="button" class="menu-card-btn btn-viaje" onclick="openModal('modalViaje')">
         <div class="btn-badge-icon">✈️</div>
         <div class="btn-text-group">
-          <div class="btn-title">Vuelos, Hotel & Itinerario</div>
-          <div class="btn-subtitle">Horarios SKY, Hotel Plaza Camboriú y 8 días</div>
+          <div class="btn-title">Vuelo de Regreso & Itinerario</div>
+          <div class="btn-subtitle">Llegan el martes 22 • SKY H2 639 (23:45 hrs)</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
         </svg>
       </button>
 
-      <!-- BOTÓN 2: MALETAS, AEROPUERTO Y PROTOCOLO -->
-      <button type="button" class="menu-card-btn btn-maleta" onclick="openModal('modalMaleta')">
-        <div class="btn-badge-icon">🧳</div>
+      <!-- BOTÓN 2: MISIÓN CUMPLIDA, PAPÁS -->
+      <button type="button" class="menu-card-btn btn-papas" onclick="openModal('modalPapas')">
+        <div class="btn-badge-icon">❤️</div>
         <div class="btn-text-group">
-          <div class="btn-title">Maletas, Aeropuerto & Reglas</div>
-          <div class="btn-subtitle">Pesos 23kg/5kg, prohibiciones, botiquín y normas</div>
+          <div class="btn-title">Misión Cumplida, Papás</div>
+          <div class="btn-subtitle">Rifas, cuotas, sopaipillas, stands y esfuerzo junto</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
         </svg>
       </button>
 
-      <!-- BOTÓN 3: APP PREX, PIX Y PRESUPUESTO EN REALES -->
-      <button type="button" class="menu-card-btn btn-prex" onclick="openModal('modalPrex')">
-        <div class="btn-badge-icon">💳</div>
+      <!-- BOTÓN 3: DE 3° A IV° MEDIO -->
+      <button type="button" class="menu-card-btn btn-cuarto" onclick="openModal('modalCuarto')">
+        <div class="btn-badge-icon">🎓</div>
         <div class="btn-text-group">
-          <div class="btn-title">App PREX, PIX & Reales</div>
-          <div class="btn-subtitle">Cuenta adulto en celu alumno y cuánto dinero llevar</div>
+          <div class="btn-title">De 3° a IV° Medio</div>
+          <div class="btn-subtitle">Se fueron más chicos y vuelven listos para el último año</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
         </svg>
       </button>
 
-      <!-- BOTÓN 4: ROAMING, CELULAR Y DOCS AL DÍA -->
-      <button type="button" class="menu-card-btn btn-roaming" onclick="openModal('modalRoaming')">
-        <div class="btn-badge-icon">📶</div>
+      <!-- BOTÓN 4: ¿CÓMO RECIBIRLOS? -->
+      <button type="button" class="menu-card-btn btn-recibir" onclick="openModal('modalRecibir')">
+        <div class="btn-badge-icon">🤗</div>
         <div class="btn-text-group">
-          <div class="btn-title">Roaming & Docs al Día ✅</div>
-          <div class="btn-subtitle">Permisos notariales OK, cédula y datos en Brasil</div>
+          <div class="btn-title">¿Cómo Recibirlos?</div>
+          <div class="btn-subtitle">Llegan cansados, felices y con mil historias</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
         </svg>
       </button>
 
-      <!-- BOTÓN 5: CLIMA EN VIVO Y QUÉ ROPA LLEVAR -->
+      <!-- BOTÓN 5: CLIMA EN VIVO CAMBORIÚ -->
       <button type="button" class="menu-card-btn btn-clima" onclick="openModal('modalClima')">
         <div class="btn-badge-icon">🌤️</div>
         <div class="btn-text-group">
           <div class="btn-title">Clima en Vivo Camboriú</div>
-          <div class="btn-subtitle">Temperatura real, humedad, lluvias y tenida ideal</div>
+          <div class="btn-subtitle">Temperatura real en sus últimos días de gira</div>
         </div>
         <svg class="pointer-hand" viewBox="0 0 32 32" aria-hidden="true">
           <path fill="#ffffff" stroke="#102a43" stroke-width="2.2" stroke-linejoin="round" d="M13 3a2.5 2.5 0 0 1 2.5 2.5V14h1.2a2.2 2.2 0 0 1 2.2 2.2v.5h1a2.2 2.2 0 0 1 2.2 2.2v.6h.8a2.2 2.2 0 0 1 2.2 2.2v3.3c0 3.3-2.7 6-6 6h-5.3c-2.3 0-4.4-1.3-5.4-3.3l-2.6-5.1a2.1 2.1 0 0 1 1-2.8 2.1 2.1 0 0 1 2.7.8l1.2 2V5.5A2.5 2.5 0 0 1 13 3z"/>
@@ -1323,22 +784,20 @@
 
     </section>
 
-    <!-- ==========================================
-         CORTINA / CARRUSEL CONTINUO ARRIBA DEL RELOJ
-         ========================================== -->
-    <div class="marquee-curtain" aria-label="Mensajes de emoción y preparación">
+    <!-- MARQUEE / CORTINA CONTINUA -->
+    <div class="marquee-curtain" aria-label="Mensajes de reencuentro">
       <div class="marquee-track" id="marqueeTrack">
-        <span class="marquee-item">🔥✈️ ¡Ya solo faltan 2 semanas! Sigamos preparándonos con todo sin descuidar notas, trabajos ni exámenes 📚🎓🇧🇷</span>
-        <span class="marquee-item">🔥✈️ ¡Ya solo faltan 2 semanas! Sigamos preparándonos con todo sin descuidar notas, trabajos ni exámenes 📚🎓🇧🇷</span>
+        <span class="marquee-item">🏠💛 ¡Este martes vuelven nuestros chicos! Esperémoslos con entusiasmo: llegan cansados, pero llenos de nuevas experiencias • Se fueron como 3° Medio y vuelven oficialmente como IV° Medio 🎓🇧🇷</span>
+        <span class="marquee-item">🏠💛 ¡Este martes vuelven nuestros chicos! Esperémoslos con entusiasmo: llegan cansados, pero llenos de nuevas experiencias • Se fueron como 3° Medio y vuelven oficialmente como IV° Medio 🎓🇧🇷</span>
       </div>
     </div>
 
-    <!-- Cronómetro hacia atrás ubicado más abajo -->
+    <!-- CRONÓMETRO REGRESIVO AL REENCUENTRO -->
     <footer class="countdown-dock">
-      <div class="countdown-title" id="countdownHeader">✈️ FALTAN PARA EL VUELO</div>
+      <div class="countdown-title" id="countdownHeader">🏠 FALTAN PARA EL REENCUENTRO</div>
       <div class="countdown-grid">
         <div class="time-box">
-          <div class="time-value" id="days">000</div>
+          <div class="time-value" id="days">00</div>
           <div class="time-label">DÍAS</div>
         </div>
         <div class="time-box">
@@ -1354,16 +813,16 @@
           <div class="time-label">SEG</div>
         </div>
       </div>
-      <div class="flight-subtitle">15 DE DICIEMBRE 2026 • 11:00 AM</div>
+      <div class="flight-subtitle">MAR 22 DE DICIEMBRE 2026 • 23:45 HRS • VUELO SKY H2 639</div>
     </footer>
 
     <!-- ==========================================
-         MODAL 1: VUELOS, HOTEL, RAI TRAI E ITINERARIO 8 DÍAS
+         MODAL 1: VUELO DE REGRESO & ITINERARIO
          ========================================== -->
     <div id="modalViaje" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalViaje')">
       <div class="modal-card">
         <div class="modal-header viaje-head">
-          <div class="modal-title">✈️ Vuelos, Hotel & Itinerario (8 Días)</div>
+          <div class="modal-title">✈️ Vuelo de Regreso & Itinerario</div>
           <div class="modal-header-actions">
             <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalViaje')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
             <button type="button" class="close-modal-btn" onclick="closeModal('modalViaje')" aria-label="Cerrar">✕</button>
@@ -1371,30 +830,31 @@
         </div>
         <div class="modal-body">
           <div class="info-pill warn">
-            <strong>🛫 Vuelos Oficiales SKY Airline (15 al 22 Dic)</strong>
-            • <b>Punto de encuentro ida:</b> Terminal 2, Puerta 4, Piso 3.<br>
-            • <b>Ida (Mar 15 Dic — Vuelo SKY H2 630):</b> Presentación <b>11:45 hrs</b> • Salida Santiago 15:45 hrs → Llegada Florianópolis 19:00 hrs.<br>
-            • <b>Vuelta (Mar 22 Dic — Vuelo SKY H2 639):</b> Presentación 16:00 hrs • Salida Florianópolis 20:00 hrs → Llegada Santiago 23:45 hrs.
+            <strong>🛬 ¡Regreso Confirmado! Martes 22 de Diciembre</strong>
+            • <b>Vuelo de Vuelta (SKY H2 639):</b><br>
+            • Presentación en Aeropuerto Florianópolis: <b>16:00 hrs</b>.<br>
+            • Salida desde Florianópolis: <b>20:00 hrs</b>.<br>
+            • <b>Llegada a Santiago (SCL): 23:45 hrs</b>.<br>
+            <span style="font-size:0.9em; opacity:0.9;">(Referencia ida Mar 15 Dic: Vuelo SKY H2 630 • 15:45 → 19:00 hrs).</span>
           </div>
 
           <div class="info-pill">
-            <strong>🏨 Hotel Confirmado en Camboriú</strong>
-            <b>Hotel Plaza Camboriú</b> (Check-in: 15-12 / Check-out: 22-12)<br>
-            📍 Dirección: <b>Av. Brasil 1410, Balneario Camboriú</b><br>
+            <strong>🏨 Hotel en Camboriú (Check-out: 22-12)</strong>
+            <b>Hotel Plaza Camboriú</b> • Av. Brasil 1410, Balneário Camboriú<br>
             ☎️ Teléfono Hotel: +55 47 3367-0700
           </div>
 
           <div class="info-pill success">
-            <strong>🗓️ Itinerario Día a Día (Programa 8D / 7N)</strong>
+            <strong>🗓️ Lo que están viviendo día a día (8D / 7N)</strong>
             <div class="day-list">
-              <div class="day-row"><b>Día 1 (Mar 15):</b> Vuelo a Florianópolis, traslado a Camboriú, cena en ruta y check-in hotel.</div>
-              <div class="day-row"><b>Día 2 (Mié 16):</b> Tour Blumenau con guía local, almuerzo Villa Germánica, Cascata Carolina, Pool Party, cena y <b>Disco Blanco</b>.</div>
-              <div class="day-row"><b>Día 3 (Jue 17):</b> Full Day <b>Parque Beto Carrero World</b> (con almuerzo) + <b>Cena de Velas</b> en Itapema.</div>
-              <div class="day-row"><b>Día 4 (Vie 18):</b> Actividad en Playa Camboriú, almuerzo Quintal 47, Walking Tour, cena y <b>Disco Glitter</b>.</div>
-              <div class="day-row"><b>Día 5 (Sáb 19):</b> <b>Space Adventure</b> + Multiparque con almuerzo, cena hotel y <b>Disco Flúor</b>.</div>
-              <div class="day-row"><b>Día 6 (Dom 20):</b> <b>Parque Unipraia + Teleférico + Youhoo</b>, almuerzo Mega, Mall Camboriú y cena en <b>Cristo Luz</b>.</div>
-              <div class="day-row"><b>Día 7 (Lun 21):</b> <b>Barco Pirata</b> a Playa Laranjeira, almuerzo Pedra de Baleias, tarde de playa y cena hotel.</div>
-              <div class="day-row"><b>Día 8 (Mar 22):</b> Check-out, almuerzo en Camboriú, traslado al aeropuerto de Florianópolis y vuelo a Santiago.</div>
+              <div class="day-row"><b>Día 1 (Mar 15):</b> Vuelo a Florianópolis, traslado a Camboriú y check-in hotel.</div>
+              <div class="day-row"><b>Día 2 (Mié 16):</b> Tour Blumenau, Villa Germánica, Cascata Carolina, Pool Party y <b>Disco Blanco</b>.</div>
+              <div class="day-row"><b>Día 3 (Jue 17):</b> Full Day <b>Parque Beto Carrero World</b> + <b>Cena de Velas</b> en Itapema.</div>
+              <div class="day-row"><b>Día 4 (Vie 18):</b> Playa Camboriú, almuerzo Quintal 47, Walking Tour y <b>Disco Glitter</b>.</div>
+              <div class="day-row"><b>Día 5 (Sáb 19):</b> <b>Space Adventure</b> + Multiparque y <b>Disco Flúor</b>.</div>
+              <div class="day-row"><b>Día 6 (Dom 20):</b> <b>Parque Unipraias + Teleférico + Youhoo</b>, Mall Camboriú y cena en <b>Cristo Luz</b>.</div>
+              <div class="day-row"><b>Día 7 (Lun 21):</b> <b>Barco Pirata</b> a Playa Laranjeira, almuerzo Pedra de Baleias y tarde de playa.</div>
+              <div class="day-row"><b>Día 8 (Mar 22):</b> Check-out, almuerzo en Camboriú, traslado a Florianópolis y <b>vuelo a Santiago</b>.</div>
             </div>
           </div>
 
@@ -1416,148 +876,103 @@
     </div>
 
     <!-- ==========================================
-         MODAL 2: MALETAS, AEROPUERTO, SALUD Y REGLAS
+         MODAL 2: MISIÓN CUMPLIDA, PAPÁS
          ========================================== -->
-    <div id="modalMaleta" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalMaleta')">
+    <div id="modalPapas" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPapas')">
       <div class="modal-card">
-        <div class="modal-header maleta-head">
-          <div class="modal-title">🧳 Maletas, Aeropuerto & Reglas del Curso</div>
+        <div class="modal-header papas-head">
+          <div class="modal-title">❤️ Misión Cumplida, Papás</div>
           <div class="modal-header-actions">
-            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalMaleta')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
-            <button type="button" class="close-modal-btn" onclick="closeModal('modalMaleta')" aria-label="Cerrar">✕</button>
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalPapas')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalPapas')" aria-label="Cerrar">✕</button>
           </div>
         </div>
         <div class="modal-body">
-          <div class="info-pill">
-            <strong>1) Pesos y Medidas Oficiales (SKY)</strong>
-            • <b>Maleta en Bodega:</b> Máximo <b>23 kg</b> y hasta <b>158 cm lineales</b> (largo + ancho + alto). Debe llevar identificador con datos, candado con clave y la cinta distintiva del curso.<br>
-            • <b>Bolso / Mochila de Mano:</b> Máximo <b>5 kg</b>. Aquí deben ir sí o sí los <b>documentos en mano, medicamentos con receta, cargador/power bank y artículos de valor</b>.
-          </div>
-
           <div class="info-pill alert">
-            <strong>2) ¡PROHIBIDO EN AEROPUERTO! (Lo botan en control)</strong>
-            • <b>Nada cortopunzante en el bolso de mano:</b> Cero cuchillos, cortaúñas, tijeras, cortacartones, destornilladores ni herramientas.<br>
-            • <b>Nada peligroso en ningún equipaje:</b> Prohibido llevar <b>aerosoles, combustibles, explosivos</b> o líquidos fuera de norma (en cabina máximo envases de 100 ml).
-          </div>
-
-          <div class="info-pill alert">
-            <strong>3) Tolerancia Cero Alcohol y Sustancias</strong>
-            • Queda <b>estrictamente prohibido</b> el consumo, porte o ingreso de alcohol o sustancias ilícitas en todo el viaje (hotel, playas, buses, discos).<br>
-            • Su incumplimiento conlleva multas de la agencia y el retiro inmediato del estudiante por su apoderado en destino.<br>
-            • <b>Autocuidado:</b> No aceptar bebidas de desconocidos ni dejar vasos sin supervisión.
+            <strong>Esto lo construimos entre todos</strong>
+            Que nuestros hijos estén hoy en Camboriú no fue casualidad ni suerte: fue el resultado de meses de organización, constancia y cariño de las familias que empujaron este sueño adelante.
           </div>
 
           <div class="info-pill warn">
-            <strong>4) Salud, Agua y Qué Empacar</strong>
-            • <b>Agua y comida:</b> <b>NO tomar agua de la llave</b> (solo agua embotellada) y <b>NO comprar comida callejera</b>.<br>
-            • <b>Botiquín personal (estuche con cierre):</b> Remedios para dolor de cabeza, estómago, oídos, alergias, bloqueador solar alto, aftersun, alcohol gel y un repelente pequeño para llegar (allá se compra el local).<br>
-            • <b>Tratamientos médicos:</b> Van en bolso de mano con receta y al llegar se entregan a <b>Carolina Marchant</b>.<br>
-            • <b>Ropa marcada:</b> Hacer maleta junto al apoderado; llevar toalla de playa de microfibra, ropa blanca (Disco Blanco), polera microfibra de la agencia y botella reutilizable.
+            <strong>Todo el esfuerzo que sumó</strong>
+            • Las <b>cuotas pagadas a tiempo</b> y la coordinación con la agencia.<br>
+            • Las <b>rifas, ventas de sopaipillas, stands y actividades</b> que hicimos codo a codo junto a los chicos.<br>
+            • Los turnos, las compras de insumos, las firmas notariales, las reuniones mientras muchos salían del trabajo o iban camino a casa.<br>
+            • La ayuda silenciosa de quienes aportaron desde donde pudieron, incluso lidiando con sus propios desafíos en casa.
           </div>
 
           <div class="info-pill success">
-            <strong>5) Convivencia y Apoderados Acompañantes</strong>
-            • <b>Habitaciones:</b> Prohibido el ingreso de personas ajenas al curso (otros colegios o cursos).<br>
-            • <b>Puntualidad:</b> Respetar horarios de mañana y participación obligatoria en actividades.<br>
-            • <b>Equipo a cargo:</b> <b>Carolina Marchant</b> (vínculo agencia, docs, medicamentos y reportes 2 veces al día), <b>Natalia Soto</b> (acompañamiento niñas) y <b>Juan Pablo Cortés</b> (acompañamiento niños y botiquín del curso).
+            <strong>Gracias por hacerlo posible</strong>
+            Cuando este martes los abracemos en el aeropuerto, también celebremos lo que logramos como comunidad. Gracias a los apoderados que lideraron, a quienes estuvieron firmes en cada actividad y a los tres acompañantes que cuidan de nuestros hijos allá: <b>Carolina Marchant, Natalia Soto y Juan Pablo Cortés</b>.
           </div>
         </div>
       </div>
     </div>
 
     <!-- ==========================================
-         MODAL 3: APP PREX, PIX Y PRESUPUESTO EN REALES
+         MODAL 3: DE 3° A IV° MEDIO
          ========================================== -->
-    <div id="modalPrex" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPrex')">
+    <div id="modalCuarto" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalCuarto')">
       <div class="modal-card">
-        <div class="modal-header prex-head">
-          <div class="modal-title">💳 App PREX, PIX & Dinero en Reales</div>
+        <div class="modal-header cuarto-head">
+          <div class="modal-title">🎓 De 3° a IV° Medio</div>
           <div class="modal-header-actions">
-            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalPrex')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
-            <button type="button" class="close-modal-btn" onclick="closeModal('modalPrex')" aria-label="Cerrar">✕</button>
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalCuarto')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalCuarto')" aria-label="Cerrar">✕</button>
           </div>
         </div>
         <div class="modal-body">
-          <div class="info-pill">
-            <strong>1) ¿Por qué usar la App PREX en Brasil?</strong>
-            <b>PREX Chile</b> es la mejor aplicación para pagar en Brasil: cargas pesos chilenos (CLP) por transferencia bancaria, los conviertes al instante a <b>Reales (BRL)</b> dentro de la app sin comisiones ocultas y pagas directo escaneando <b>códigos QR PIX</b> en playas, kioscos, parques y malls.
-          </div>
-
-          <div class="info-pill alert">
-            <strong>2) ¡DATO CLAVE MENORES DE EDAD! (Cómo configurarla)</strong>
-            • <b>PREX no permite abrir cuenta con PIX a menores de 18 años.</b><br>
-            • <b>Solución para el viaje:</b> Un adulto (apoderado/a) descarga <b>PREX</b>, crea la cuenta a su nombre con su cédula vigente, activa la opción <b>Prex Brasil / PIX</b> e <b>inicia sesión con esa cuenta en el celular del alumno</b>.<br>
-            • Si piden además la <b>tarjeta física Mastercard Prex</b> (envío a domicilio en días hábiles), el alumno queda con doble respaldo y el apoderado le puede recargar saldo desde Chile en segundos. Al pagar con tarjeta física en datafono, elegir siempre <b>"CRÉDITO"</b>.
+          <div class="info-pill warn">
+            <strong>Se fueron como 3° Medio...</strong>
+            Hace unos días despegaron con nervios, maletas llenas y la emoción de su primer gran viaje juntos como curso.
           </div>
 
           <div class="info-pill success">
-            <strong>3) ¿Cuánto dinero llevar? (Propuesta en Reales BRL)</strong>
-            Como casi todo está pagado por <b>Turismo Rai Trai</b> (hotel, desayunos, almuerzos, cenas, traslados, parques y entradas a fiestas), el dinero personal es solo para gastos extra:<br>
-            • <b>Efectivo en Reales (100 a 200 BRL):</b> Llevar poco efectivo desde Chile y <b>en billetes chicos</b> (5, 10, 20 y 50 reales) para compras puntuales.<br>
-            • <b>En App PREX / Prepago (~300 BRL):</b> Ideal para pagar cómodo con QR PIX sin andar con efectivo encima.
+            <strong>...y vuelven oficialmente como IV° Medio</strong>
+            Este viaje no solo fue playa, parques y discos. Fue aprender a cuidarse entre amigos, manejar su propio dinero, resolver cosas solos, conocer otro país y ganar confianza. Vuelven un poco más grandes y más unidos.
           </div>
 
-          <div class="info-pill warn">
-            <strong>4) ¿En qué gastan los alumnos + Alerta Sanitaria?</strong>
-            • <b>Gastos habituales:</b> Botellas de agua mineral, agua de coco en la playa, fruta, helados y recuerdos.<br>
-            • <b>¡Ojo en las Fiestas (Discos)!</b> La entrada está incluida, pero <b>los bebestibles adentro (jugos, agua, bebidas) son caros</b> y los paga cada alumno.<br>
-            • <b>Salud:</b> Se reitera <b>NO tomar agua de la llave</b> (solo agua embotellada) y <b>NO comprar comida callejera</b>.
-          </div>
-
-          <div class="action-links">
-            <a href="https://www.prexcard.cl/" target="_blank" rel="noopener noreferrer" class="modal-cta-btn cta-web">
-              📲 Descargar / Ver Sitio Oficial PREX Chile
-            </a>
+          <div class="info-pill">
+            <strong>Nos queda el último año juntos</strong>
+            Este es el último año escolar que nos queda con este curso tan alegre, creativo y querido. Como apoderados, seguimos aquí: acompañándolos, apoyándolos y disfrutando cada hito de su cierre de etapa en el Colegio Altazor.
           </div>
         </div>
       </div>
     </div>
 
     <!-- ==========================================
-         MODAL 4: ROAMING, CELULAR Y DOCS AL DÍA
+         MODAL 4: ¿CÓMO RECIBIRLOS?
          ========================================== -->
-    <div id="modalRoaming" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalRoaming')">
+    <div id="modalRecibir" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalRecibir')">
       <div class="modal-card">
-        <div class="modal-header roaming-head">
-          <div class="modal-title">📶 Roaming en Brasil & Docs al Día</div>
+        <div class="modal-header recibir-head">
+          <div class="modal-title">🤗 ¿Cómo Recibirlos?</div>
           <div class="modal-header-actions">
-            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalRoaming')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
-            <button type="button" class="close-modal-btn" onclick="closeModal('modalRoaming')" aria-label="Cerrar">✕</button>
+            <button type="button" class="voice-modal-btn" onclick="toggleModalNarration('modalRecibir')" aria-label="Escuchar o silenciar resumen" title="Voz resumen ES / PT">🔊</button>
+            <button type="button" class="close-modal-btn" onclick="closeModal('modalRecibir')" aria-label="Cerrar">✕</button>
           </div>
         </div>
         <div class="modal-body">
           <div class="info-pill success">
-            <strong>1) Permisos Notariales: ¡TODOS LISTOS Y FIRMADOS! ✅</strong>
-            • Confirmamos que <b>todas las familias del curso ya firmaron sus permisos notariales</b>, así que ese trámite está 100% resuelto.<br>
-            • <b>Recordatorio Aeropuerto:</b> Llevar en el bolso de mano la <b>Cédula de Identidad física vigente</b> (con más de 6 meses de vigencia desde el 22 dic 2026). Tras Policía Internacional, cada alumno entrega su cédula a <b>Carolina Marchant</b> para resguardo y recibe una fotocopia para andar en Camboriú.
+            <strong>1) Con mucho entusiasmo y el abrazo más grande</strong>
+            No los hemos visto en muchos días y se nota lo que los echamos de menos. Recibámoslos con alegría, carteles si quieren, y la tranquilidad de tenerlos de vuelta en casa.
           </div>
 
           <div class="info-pill warn">
-            <strong>2) ¿Por qué necesitan Roaming de Datos en Brasil?</strong>
-            Además de llamar por teléfono y mantener contacto con sus familias y apoderados acompañantes, <b>tener internet móvil es indispensable para escanear los códigos QR PIX con PREX</b> en la calle o en la playa.
+            <strong>2) ¡Vienen MUY cansados!</strong>
+            Han sido 8 días intensos sin parar: parques desde temprano, playas, caminatas, discos y un vuelo nocturno llegando cerca de medianoche. Si se ven agotados o con cara de sueño, es completamente normal.
           </div>
 
           <div class="info-pill">
-            <strong>3) Convenio Chile – Brasil por Compañía</strong>
-            Por convenio bilateral, los planes postpago chilenos funcionan a tarifa local / con bono incluido, pero <b>deben activarse ANTES de salir de Chile</b>:<br>
-            • <b>Entel:</b> Planes con gigas limitados incluyen bono roaming sin costo (ej. 5 GB); en prepago comprar bolsa Brasil desde $5.000.<br>
-            • <b>Claro (Planes MAX):</b> Usa los datos y minutos de tu plan directo en Brasil sin costo extra.<br>
-            • <b>Movistar:</b> Incluye 1 GB gratis en planes + bolsas <i>Pasaporte Brasil</i> (3 GB / 5 días o 5 GB / 7 días).<br>
-            • <b>WOM:</b> Incluye hasta 1 GB del plan y bolsas <i>Argentina-Brasil</i> en App MiWOM (las bolsas globales no sirven en Brasil).
-          </div>
-
-          <div class="info-pill alert">
-            <strong>4) 3 Pasos Obligatorios Antes de Despegar</strong>
-            1️⃣ Activar el <b>Roaming Internacional</b> en la app o sucursal de tu compañía <b>estando aún en Chile</b>.<br>
-            2️⃣ Al aterrizar en Florianópolis, encender <b>"Itinerancia de datos"</b> en <i>Ajustes &gt; Redes móviles</i>.<br>
-            3️⃣ <b>Tip para llamar:</b> Usar llamadas de voz por <b>WhatsApp</b> (con datos o Wi-Fi del hotel) para hablar sin gastar minutos internacionales.
+            <strong>3) Dejemos que las historias salgan de a poco</strong>
+            Primero un abrazo, algo rico para comer y una buena cama. Al día siguiente, ya descansados, van a empezar a soltar las anécdotas, las risas y todas las nuevas experiencias que traen de Camboriú.
           </div>
         </div>
       </div>
     </div>
 
     <!-- ==========================================
-         MODAL 5: CLIMA EN VIVO BALNEÁRIO CAMBORIÚ Y QUÉ LLEVAR
+         MODAL 5: CLIMA EN VIVO BALNEÁRIO CAMBORIÚ
          ========================================== -->
     <div id="modalClima" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalClima')">
       <div class="modal-card">
@@ -1569,7 +984,6 @@
           </div>
         </div>
         <div class="modal-body">
-          <!-- Widget conectado en vivo a Open-Meteo (Balneário Camboriú) -->
           <div class="weather-live-box" id="weatherLiveBox">
             <div class="weather-top-row">
               <div>
@@ -1589,16 +1003,8 @@
           </div>
 
           <div class="info-pill warn">
-            <strong>1) ¿Cómo es el clima en diciembre? (Muy distinto a Chile)</strong>
-            • <b>Caluroso, húmedo y cambiante:</b> A diferencia del verano seco de Santiago, Camboriú tiene clima subtropical húmedo con máximas de <b>26 °C a 29 °C</b>, sensación térmica cercana a <b>31 °C</b> y humedad alrededor del <b>80 %</b>.<br>
-            • <b>Chaparrones tropicales:</b> Puede amanecer con sol radiante y caer una <b>lluvia tibia pasajera</b> en la tarde (el agua del mar igual está rica, cerca de 24 °C).
-          </div>
-
-          <div class="info-pill success">
-            <strong>2) Cómo preparar la maleta para este clima</strong>
-            • <b>Ropa liviana y respirable:</b> Poleras de algodón/microfibra, shorts, trajes de baño y sandalias.<br>
-            • <b>Capa de lluvia / cortaviento liviano:</b> Indispensable para parques como Beto Carrero o Unipraia si llueve de improviso, y para el aire acondicionado de los buses.<br>
-            • <b>Protección solar:</b> Bloqueador FPS 50+ (el sol subtropical quema incluso con nubes) y calzado que se seque rápido.
+            <strong>¿Cómo ha estado el clima allá?</strong>
+            Balneário Camboriú tiene un clima subtropical húmedo con máximas entre <b>26 °C y 29 °C</b> y humedad alta (~80%). Pueden pasar de sol radiante a un chaparrón tibio de verano en pocos minutos.
           </div>
 
           <div class="action-links">
@@ -1611,7 +1017,7 @@
     </div>
 
     <!-- ==========================================
-         MODAL 6: PORTUGUÉS BÁSICO AMPLIADO (32 FRASES CON AUDIO)
+         MODAL 6: PORTUGUÉS BÁSICO (32 FRASES CON AUDIO)
          ========================================== -->
     <div id="modalPortugues" class="modal-overlay" onclick="closeOnBackdrop(event, 'modalPortugues')">
       <div class="modal-card">
@@ -1671,27 +1077,20 @@
                       <stop offset="100%" stop-color="#4ade80"/>
                     </linearGradient>
                   </defs>
-
                   <rect width="310" height="310" fill="url(#seaGrad)"/>
                   <path d="M210 50 Q230 44 250 50 T290 50" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
                   <path d="M225 125 Q245 119 265 125 T305 125" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linecap="round"/>
                   <path d="M215 210 Q235 204 255 210 T295 210" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" stroke-linecap="round"/>
-
                   <path d="M0,0 L205,0 C192,48 182,110 198,175 L238,195 C242,212 218,225 204,232 L212,265 L195,310 L0,310 Z" fill="url(#landGrad)" stroke="#15803d" stroke-width="2"/>
-
                   <path d="M201,0 C188,48 178,110 194,175 L204,175 C188,110 198,48 210,0 Z" fill="#fde047"/>
                   <path d="M204,226 C214,220 228,214 234,202 L241,206 C234,220 218,228 206,234 Z" fill="#fde047"/>
-
                   <ellipse cx="204" cy="196" rx="28" ry="18" fill="#16a34a" stroke="#14532d" stroke-width="1.5"/>
-
                   <line x1="192" y1="176" x2="215" y2="218" stroke="#ef233c" stroke-width="2.5" stroke-dasharray="4 3"/>
                   <path d="M196,174 Q256,195 224,222" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"/>
-
                   <path d="M110,0 L125,130 L145,310" fill="none" stroke="#64748b" stroke-width="5"/>
                   <path d="M110,0 L125,130 L145,310" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="6 5"/>
                   <path d="M0,105 L125,125" fill="none" stroke="#64748b" stroke-width="4.5"/>
                   <path d="M175,30 C166,75 166,125 182,174" fill="none" stroke="#f8fafc" stroke-width="3.5"/>
-
                   <text x="255" y="95" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="700" fill="#e0f2fe">OCÉANO</text>
                   <text x="255" y="107" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="10" font-weight="700" fill="#e0f2fe">ATLÁNTICO</text>
                   <text x="58" y="295" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="9" font-weight="700" fill="#14532d">SANTA CATARINA • BR</text>
@@ -1727,45 +1126,32 @@
       </div>
     </div>
 
-    <!-- Reproductor oculto -->
     <audio id="bgAudio" preload="auto"></audio>
   </main>
 
   <script>
-    // ==========================================
-    // 0. ROTACIÓN CORRELATIVA AUTOMÁTICA DE TODOS LOS FONDOS CADA 7 SEGUNDOS
-    // ==========================================
+    // 0. ROTACIÓN DE FONDOS CADA 7 SEGUNDOS
     const mainCanvas = document.getElementById('mainCanvas');
     let currentBgIndex = 1;
 
     function loadSequentialBackground(index) {
       const candidate = `fondo${index}.jpg`;
       const imgLoader = new Image();
-
       imgLoader.onload = () => {
         currentBgIndex = index;
         mainCanvas.style.backgroundImage = `url('${candidate}')`;
       };
-
       imgLoader.onerror = () => {
-        if (index > 1) {
-          loadSequentialBackground(1);
-        }
+        if (index > 1) loadSequentialBackground(1);
       };
-
       imgLoader.src = candidate;
     }
 
     loadSequentialBackground(1);
-    setInterval(() => {
-      loadSequentialBackground(currentBgIndex + 1);
-    }, 7000);
+    setInterval(() => loadSequentialBackground(currentBgIndex + 1), 7000);
 
-    // ==========================================
-    // 1. SISTEMA DE MÚSICA AUTOMÁTICA + SILENCIO AL ABRIR MODALES
-    // ==========================================
+    // 1. MÚSICA AUTOMÁTICA
     const playlist = ['1.mp3', '2.mp3', '3.mp3'];
-
     const audio = document.getElementById('bgAudio');
     const musicBtn = document.getElementById('musicToggle');
     const iconPlay = document.getElementById('iconPlay');
@@ -1779,9 +1165,7 @@
     function pickRandomTrack(excludeIndex = -1) {
       if (playlist.length === 1) return 0;
       let nextIndex;
-      do {
-        nextIndex = Math.floor(Math.random() * playlist.length);
-      } while (nextIndex === excludeIndex);
+      do { nextIndex = Math.floor(Math.random() * playlist.length); } while (nextIndex === excludeIndex);
       return nextIndex;
     }
 
@@ -1801,20 +1185,14 @@
     }
 
     function pauseMusicForModal() {
-      if (isPlaying) {
-        pausedByModal = true;
-        audio.pause();
-        setMusicUI(false);
-      }
+      if (isPlaying) { pausedByModal = true; audio.pause(); setMusicUI(false); }
     }
 
     function resumeMusicAfterModal() {
       if (pausedByModal && !userPaused) {
         pausedByModal = false;
         audio.volume = 1.0;
-        audio.play().then(() => {
-          setMusicUI(true);
-        }).catch(() => {});
+        audio.play().then(() => setMusicUI(true)).catch(() => {});
       }
     }
 
@@ -1828,9 +1206,7 @@
     }
 
     function removeAutoUnlockListeners() {
-      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
-        document.removeEventListener(evt, handleFirstInteraction);
-      });
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => document.removeEventListener(evt, handleFirstInteraction));
     }
 
     function handleFirstInteraction(e) {
@@ -1847,86 +1223,46 @@
     audio.src = playlist[currentIndex];
     startMusicAuto();
 
-    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
-      document.addEventListener(evt, handleFirstInteraction, { passive: true });
-    });
+    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => document.addEventListener(evt, handleFirstInteraction, { passive: true }));
 
     audio.addEventListener('ended', () => {
       currentIndex = pickRandomTrack(currentIndex);
       audio.src = playlist[currentIndex];
-      if (!userPaused && !isAnyModalOpen()) {
-        audio.play().then(() => setMusicUI(true)).catch(() => {});
-      }
+      if (!userPaused && !isAnyModalOpen()) audio.play().then(() => setMusicUI(true)).catch(() => {});
     });
 
     musicBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (!isPlaying) {
-        userPaused = false;
-        pausedByModal = false;
-        audio.volume = 1.0;
-        audio.play().then(() => {
-          setMusicUI(true);
-          removeAutoUnlockListeners();
-        }).catch((err) => {
-          console.warn('No se pudo reproducir el audio. Verifica 1.mp3, 2.mp3 y 3.mp3.', err);
-        });
+        userPaused = false; pausedByModal = false; audio.volume = 1.0;
+        audio.play().then(() => { setMusicUI(true); removeAutoUnlockListeners(); }).catch(() => {});
       } else {
-        userPaused = true;
-        pausedByModal = false;
-        audio.pause();
-        setMusicUI(false);
-        removeAutoUnlockListeners();
+        userPaused = true; pausedByModal = false; audio.pause(); setMusicUI(false); removeAutoUnlockListeners();
       }
     });
 
-    // ==========================================
-    // 2. GLOBOS DE CÓMIC AUTOMÁTICOS + MENSAJES DE EXPECTATIVA Y DEBERES
-    // ==========================================
+    // 2. GLOBOS DE CÓMIC DE POLAR (ENFOQUE REGRESO Y APODERADOS)
     const polarHotspot = document.getElementById('polarHotspot');
     const polarBubble = document.getElementById('polarBubble');
 
     const basePolarPhrases = [
-      '¡Ya solo faltan 2 semanas! Sigamos preparándonos sin descuidar notas, trabajos ni exámenes 📚✈️',
-      'Polar recuerda: ¡cumple con tus últimas pruebas y trabajos del colegio para viajar tranquilo! 🎓',
-      '¡Qué emoción! Cierra bien el año escolar mientras preparamos la mejor gira a Camboriú 🌟',
-
-      'Polar advierte: ¡cero alcohol ni sustancias en todo el viaje! 🚫',
-      'Polar avisa: ¡nada cortopunzante ni cortaúñas en el bolso de mano! ✂️',
-      'Polar recuerda: ¡no lleves aerosoles ni cosas inflamables, los botan! ⚠️',
-      'Polar dice: medicamentos con receta van en tu mochila de mano 💊',
-      'Polar recuerda: maleta de bodega máx. 23 kg y bolso de mano 5 kg 🧳',
-      'Polar avisa: ¡no tomes agua de la llave, solo agua embotellada! 💧',
-      'Polar dice: no compres comida callejera para cuidar tu guatita 🍔',
-      'Polar recuerda: nunca aceptes bebidas de desconocidos ni descuides tu vaso 👀',
-
-      'Polar dice: instala la app PREX con la cuenta de tu apoderado para pagar con PIX 💳',
-      'Polar recuerda: lleva 100 a 200 reales en billetes chicos y ~300 en PREX 💵',
-      'Polar avisa: en las discos la entrada está paga, pero las bebidas adentro son caras 🥤',
-      'Polar dice: activa tu Roaming antes de salir de Chile para tener internet y PIX 📶',
-      '¡Permisos notariales 100% firmados! Solo recuerda llevar tu cédula vigente 🪪',
-      'Polar recuerda: Terminal 2, Puerta 4, Piso 3 a las 11:45 hrs ✈️',
-
-      'Polar avisa: en Camboriú hace calor húmedo y caen lluvias tibias de verano 🌦️',
-      'Polar recuerda: lleva cortaviento o capa de lluvia liviana y bloqueador FPS 50+ 🧴',
-      'Polar dice: lleva toalla de playa de microfibra, se seca súper rápido 🏖️',
-      'Polar avisa: marca toda tu ropa y ponle candado a tu maleta 🔒',
-      'Polar recuerda: lleva tenida blanca para la Disco Blanco de Blumenau 🤍',
-      'Polar avisa: lleva cargador portátil (power bank) y botella reutilizable 🔋',
-
-      'Polar ya entrenó para tomar agua de coco todo el día 🥥',
-      'Polar no comparte sus papas fritas en la playa 🍟',
-      'Polar habla portugués fluido: "Oi, tudo bem, Camboriú" 🐻‍❄️',
-      'Polar dice: el que se queda dormido pierde el desayuno del hotel ⏰',
-      'Polar está listo para los toboganes de Beto Carrero World 🎢',
-      '¡Explora el Mapa 3D arriba a la derecha para ver todos los tours! 🗺️',
-      '¡IV° Medio A Colegio Altazor rumbo a Balneario Camboriú! 🚀'
+      '¡Están agotados pero felices! Polar ya tiene listo el abrazo para el martes 💛',
+      'Se fueron como 3° Medio y vuelven oficialmente como IV° Medio 🎓✨',
+      '¡Misión cumplida, papás! Cada rifa, cuota, sopaipilla y stand valió la pena ❤️',
+      'No los hemos visto en muchos días… ¡preparemos la mejor bienvenida! 🤗',
+      'Vuelven con mil anécdotas, nuevas experiencias y mucho cansancio 😴✈️',
+      'Polar recuerda: ¡llegada el martes 22 de diciembre a las 23:45 hrs (SKY H2 639)! 🛬',
+      'Gracias por cada turno, reunión y esfuerzo silencioso para hacer esto posible 🙏',
+      'Este es el último año que nos queda con este curso tan alegre y unido 💛',
+      'Primero un buen abrazo y descanso… después saldrán todas las historias 🏠',
+      '¡Explora el Mapa 3D para ver todos los lugares donde estuvieron tus hijos! 🗺️',
+      '¡Colegio Altazor • IV° Medio A ya casi en casa! 🇧🇷➡️🇨🇱'
     ];
 
-    const burstIcons = ['🥥', '🌴', '😎', '☀️', '✈️', '🇧🇷', '🏖️', '🎉', '🎊'];
+    const burstIcons = ['💛', '🏠', '🤗', '🎓', '✈️', '🇧🇷', '🇨🇱', '🎉', '❤️'];
     let lastPhraseIdx = -1;
     let bubbleHideTimeout = null;
-    let isFlightDay = false;
+    let isReturnDay = false;
 
     function isAnyModalOpen() {
       return document.querySelector('.modal-overlay.active') !== null;
@@ -1934,60 +1270,42 @@
 
     function getDynamicMilestonePhrases() {
       const now = new Date();
-      const flightDayStart = new Date('2026-12-15T00:00:00-03:00');
-      const diffDays = Math.ceil((flightDayStart - now) / (1000 * 60 * 60 * 24));
+      const returnDayStart = new Date('2026-12-22T00:00:00-03:00');
+      const diffDays = Math.ceil((returnDayStart - now) / (1000 * 60 * 60 * 24));
 
       if (diffDays <= 0) {
         return [
-          '🎉 ¡HOY ES EL GRAN DÍA! ¡Nos vamos a Balneario Camboriú! ✈️🇧🇷',
-          '🥳 ¡Felicidades IV° Medio A! Nos vemos en Terminal 2, Puerta 4 a las 11:45 hrs 🎊'
+          '🎉 ¡HOY VUELVEN A CASA! Vuelo SKY H2 639 llegando a Santiago a las 23:45 hrs 🛬',
+          '🤗 ¡Llegó el día del abrazo! Esperemos a nuestro nuevo IV° Medio con todo el corazón 💛'
         ];
       }
       if (diffDays === 1) {
         return [
-          '🔥 ¡MAÑANA VOLAMOS A BRASIL! Revisa tu cédula, cargador y maleta lista 🧳✈️',
-          '🎉 ¡Solo falta 1 día! A descansar bien hoy porque mañana empieza la aventura 🇧🇷'
-        ];
-      }
-      if (diffDays <= 6) {
-        return [
-          `🚀 ¡Faltan solo ${diffDays} días! Deberes cumplidos y maleta casi lista con tus apoderados 🧳`,
-          `🔥 ¡Cuenta regresiva final (${diffDays} días)! No olvides tu cédula vigente y activar Roaming 📶`
-        ];
-      }
-      if (diffDays <= 11) {
-        return [
-          `⏳ ¡Entramos en la última semana (${diffDays} días)! Termina bien tus últimas pruebas y trabajos 📚`,
-          `🎉 ¡Falta poquito! Cierra con éxito tus deberes escolares para disfrutar Camboriú al 100% 🏖️`
+          '🔥 ¡MAÑANA REGRESAN! Último día en Camboriú y luego directo a los brazos de sus familias ✈️',
+          '💛 ¡Solo falta 1 día! Vienen cansadísimos, pero llenos de historias por contar 🤗'
         ];
       }
       return [
-        `🔥 ¡Ya solo faltan ${diffDays} días (2 semanas)! Sigamos preparándonos sin descuidar notas ni exámenes 📚`,
-        `🎓 ¡Faltan 2 semanas! Cumple con tus trabajos y pruebas del colegio mientras llega el gran viaje ✈️`
+        `⏳ ¡Faltan solo ${diffDays} días para el reencuentro! El martes 22 ya estarán en casa 🏠`,
+        `💛 ¡Quedan ${diffDays} días! Gracias papás por hacer realidad esta experiencia inolvidable 🎓`
       ];
     }
 
     function showRandomPolarPhrase(withBurst = false) {
       if (isAnyModalOpen()) return;
-
       const dynamicPool = [...getDynamicMilestonePhrases(), ...basePolarPhrases];
       let idx;
-      do {
-        idx = Math.floor(Math.random() * dynamicPool.length);
-      } while (idx === lastPhraseIdx);
+      do { idx = Math.floor(Math.random() * dynamicPool.length); } while (idx === lastPhraseIdx);
       lastPhraseIdx = idx;
 
       polarBubble.textContent = dynamicPool[idx];
       polarBubble.classList.add('visible');
 
       clearTimeout(bubbleHideTimeout);
-      bubbleHideTimeout = setTimeout(() => {
-        polarBubble.classList.remove('visible');
-      }, 7500);
+      bubbleHideTimeout = setTimeout(() => polarBubble.classList.remove('visible'), 7500);
 
       if (withBurst) {
-        if (isFlightDay) launchConfettiBurst(35);
-
+        if (isReturnDay) launchConfettiBurst(35);
         const rect = polarHotspot.getBoundingClientRect();
         const canvasRect = mainCanvas.getBoundingClientRect();
         const originX = rect.left - canvasRect.left + rect.width * 0.55;
@@ -1999,17 +1317,11 @@
           span.textContent = burstIcons[Math.floor(Math.random() * burstIcons.length)];
           span.style.left = originX + 'px';
           span.style.top = originY + 'px';
-
           const angle = (Math.random() * Math.PI * 1.4) - 0.3;
           const dist = 55 + Math.random() * 85;
-          const tx = Math.cos(angle) * dist;
-          const ty = Math.sin(angle) * dist - 20;
-          const rot = (Math.random() * 160 - 80) + 'deg';
-
-          span.style.setProperty('--tx', tx + 'px');
-          span.style.setProperty('--ty', ty + 'px');
-          span.style.setProperty('--rot', rot);
-
+          span.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
+          span.style.setProperty('--ty', (Math.sin(angle) * dist - 20) + 'px');
+          span.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
           mainCanvas.appendChild(span);
           setTimeout(() => span.remove(), 1200);
         }
@@ -2018,747 +1330,9 @@
 
     setTimeout(() => {
       showRandomPolarPhrase(false);
-      setInterval(() => {
-        showRandomPolarPhrase(false);
-      }, 9500);
+      setInterval(() => showRandomPolarPhrase(false), 9500);
     }, 1200);
 
     polarHotspot.addEventListener('click', () => showRandomPolarPhrase(true));
     polarHotspot.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        showRandomPolarPhrase(true);
-      }
-    });
-
-    // ==========================================
-    // 3. CELEBRACIÓN CONFETI EL DÍA DEL VUELO (15 DIC 2026)
-    // ==========================================
-    const confettiLayer = document.getElementById('confettiLayer');
-    const partyColors = ['#009c3b', '#ffdf00', '#0077b6', '#ef233c', '#ff007f', '#00f5d4', '#ff9e00'];
-    let partyIntervalStarted = false;
-
-    function launchConfettiBurst(count = 45) {
-      for (let i = 0; i < count; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.left = (Math.random() * 100) + '%';
-        piece.style.backgroundColor = partyColors[Math.floor(Math.random() * partyColors.length)];
-        piece.style.width = (7 + Math.random() * 8) + 'px';
-        piece.style.height = (10 + Math.random() * 10) + 'px';
-        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
-        piece.style.setProperty('--dur', (2.4 + Math.random() * 2.1) + 's');
-        piece.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
-        piece.style.animationDelay = (Math.random() * 0.45) + 's';
-
-        confettiLayer.appendChild(piece);
-        setTimeout(() => piece.remove(), 4800);
-      }
-    }
-
-    function activateFlightDayCelebration() {
-      if (isFlightDay) return;
-      isFlightDay = true;
-      mainCanvas.classList.add('flight-day-party');
-      launchConfettiBurst(75);
-
-      if (!partyIntervalStarted) {
-        partyIntervalStarted = true;
-        setInterval(() => {
-          if (!isAnyModalOpen()) {
-            launchConfettiBurst(26);
-          }
-        }, 4200);
-      }
-    }
-
-    // ==========================================
-    // 4. CLIMA EN VIVO DE BALNEÁRIO CAMBORIÚ (OPEN-METEO)
-    // ==========================================
-    function weatherCodeInfo(code) {
-      if (code === 0) return { icon: '☀️', text: 'Despejado y soleado' };
-      if (code <= 3) return { icon: '⛅', text: 'Parcialmente nublado' };
-      if (code <= 48) return { icon: '🌫️', text: 'Neblina costera' };
-      if (code <= 67) return { icon: '🌦️', text: 'Lluvia tropical ligera' };
-      if (code <= 82) return { icon: '🌧️', text: 'Chaparrón de verano' };
-      return { icon: '⛈️', text: 'Tormenta eléctrica' };
-    }
-
-    async function loadCamboriuWeather() {
-      const descEl = document.getElementById('wCurrentDesc');
-      const metaEl = document.getElementById('wCurrentMeta');
-      const tempEl = document.getElementById('wCurrentTemp');
-      const gridEl = document.getElementById('wForecastGrid');
-
-      try {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=-26.9906&longitude=-48.6348&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=America%2FSao_Paulo&forecast_days=5';
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Error clima');
-        const data = await res.json();
-
-        const cur = data.current;
-        const info = weatherCodeInfo(cur.weather_code);
-        tempEl.textContent = `${Math.round(cur.temperature_2m)}°C`;
-        descEl.textContent = `${info.icon} ${info.text}`;
-        metaEl.textContent = `Humedad: ${cur.relative_humidity_2m}% • Sensación: ${Math.round(cur.apparent_temperature)}°C`;
-
-        const daysShort = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-        gridEl.innerHTML = '';
-        for (let i = 0; i < 5; i++) {
-          const dStr = data.daily.time[i];
-          const dObj = new Date(dStr + 'T12:00:00');
-          const dayName = i === 0 ? 'Hoy' : daysShort[dObj.getDay()];
-          const dInfo = weatherCodeInfo(data.daily.weather_code[i]);
-          const maxT = Math.round(data.daily.temperature_2m_max[i]);
-          const minT = Math.round(data.daily.temperature_2m_min[i]);
-
-          const cell = document.createElement('div');
-          cell.className = 'forecast-day';
-          cell.innerHTML = `
-            <div class="f-name">${dayName}</div>
-            <div class="f-icon">${dInfo.icon}</div>
-            <div class="f-temps">${maxT}°/${minT}°</div>
-          `;
-          gridEl.appendChild(cell);
-        }
-      } catch (err) {
-        tempEl.textContent = '27°C';
-        descEl.textContent = '⛅ Clima Subtropical Húmedo';
-        metaEl.textContent = 'Promedio Dic: Máx 27°C / Mín 21°C • Humedad ~80%';
-      }
-    }
-
-    loadCamboriuWeather();
-
-    // ==========================================
-    // 5. MINI-DICCIONARIO PORTUGUÉS AMPLIADO (32 FRASES CON AUDIO)
-    // ==========================================
-    const ptData = {
-      saludos: [
-        { pt: 'Oi, tudo bem?', pron: 'Se lee: "Oy, tudu bein"', es: 'Hola, ¿todo bien?' },
-        { pt: 'Bom dia / Boa tarde / Boa noite', pron: 'Se lee: "Bon yía / Boa tardi / Boa noiti"', es: 'Buenos días / Buenas tardes / Buenas noches' },
-        { pt: 'Muito obrigado / obrigada', pron: 'Se lee: "Muintu obrigadu / obrigada"', es: 'Muchas gracias (hombre / mujer)' },
-        { pt: 'Por favor / Com licença', pron: 'Se lee: "Por favor / Kon lisensa"', es: 'Por favor / Con permiso' },
-        { pt: 'Desculpa / Foi mal', pron: 'Se lee: "Deskulpa / Foy mal"', es: 'Disculpa / Perdón (juvenil)' },
-        { pt: 'Prazer em conhecer você', pron: 'Se lee: "Prazer ein koñeser vosé"', es: 'Mucho gusto en conocerte' },
-        { pt: 'Não falo português, sou do Chile', pron: 'Se lee: "Naun falu portugués, sou du Shili"', es: 'No hablo portugués, soy de Chile' },
-        { pt: 'Pode falar mais devagar, por favor?', pron: 'Se lee: "Podyi falar mais devagar, por favor"', es: '¿Puede hablar más despacio, por favor?' }
-      ],
-      comida: [
-        { pt: 'Quero uma água mineral sem gás', pron: 'Se lee: "Keru uma agua mineral sein gas"', es: 'Quiero un agua mineral sin gas' },
-        { pt: 'Uma água de coco bem gelada', pron: 'Se lee: "Uma agua de koku bein yelada"', es: 'Un agua de coco bien helada' },
-        { pt: 'Quero um açaí com banana e granola', pron: 'Se lee: "Keru un asaí kon banana i granola"', es: 'Quiero un açaí con plátano y granola' },
-        { pt: 'Sem gelo, por favor', pron: 'Se lee: "Sein yelu, por favor"', es: 'Sin hielo, por favor' },
-        { pt: 'O cardápio, por favor', pron: 'Se lee: "U kardápiu, por favor"', es: 'La carta / el menú, por favor' },
-        { pt: 'Está muito gostoso!', pron: 'Se lee: "Está muintu gostozu"', es: '¡Está muy rico!' },
-        { pt: 'Não como carne / Sou alérgico a...', pron: 'Se lee: "Naun komu karni / Sou aléryiku a..."', es: 'No como carne / Soy alérgico a...' },
-        { pt: 'A conta, por favor', pron: 'Se lee: "A konta, por favor"', es: 'La cuenta, por favor' }
-      ],
-      compras: [
-        { pt: 'Quanto custa isso?', pron: 'Se lee: "Kuantu kusta isu"', es: '¿Cuánto cuesta esto?' },
-        { pt: 'Aceita pagamento com PIX?', pron: 'Se lee: "Aseita pagamentu kon Piks"', es: '¿Acepta pago con PIX?' },
-        { pt: 'Vou pagar no cartão de crédito', pron: 'Se lee: "Vou pagar nu kartaun de kréditu"', es: 'Voy a pagar con tarjeta de crédito' },
-        { pt: 'Tem desconto à vista no dinheiro?', pron: 'Se lee: "Tein deskontu a vista nu yiñeiru"', es: '¿Tiene descuento al contado en efectivo?' },
-        { pt: 'Qual é o tamanho P, M ou G?', pron: 'Se lee: "Kual é u tamañu Pe, Emi ou Ye"', es: '¿Cuál es talla S, M o L?' },
-        { pt: 'Posso experimentar?', pron: 'Se lee: "Posu experimentar"', es: '¿Me lo puedo probar?' },
-        { pt: 'Quero comprar protetor solar', pron: 'Se lee: "Keru konprar protetor solar"', es: 'Quiero comprar bloqueador solar' },
-        { pt: 'Preciso de uma sacola, por favor', pron: 'Se lee: "Presizu de uma sakola, por favor"', es: 'Necesito una bolsa, por favor' }
-      ],
-      ayuda: [
-        { pt: 'Onde fica a praia?', pron: 'Se lee: "Ondi fika a praya"', es: '¿Dónde queda la playa?' },
-        { pt: 'Onde fica o banheiro?', pron: 'Se lee: "Ondi fika u bañeru"', es: '¿Dónde queda el baño?' },
-        { pt: 'Qual é a senha do Wi-Fi?', pron: 'Se lee: "Kual é a seña du Uai-Fai"', es: '¿Cuál es la clave del Wi-Fi?' },
-        { pt: 'Estou hospedado no Hotel Plaza Camboriú', pron: 'Se lee: "Estóu ospedadu nu Otel Plaza Kamboriú"', es: 'Me alojo en el Hotel Plaza Camboriú' },
-        { pt: 'Onde fica o ponto de encontro do ônibus?', pron: 'Se lee: "Ondi fika u pontu de enkontru du ónibus"', es: '¿Dónde está el punto de encuentro del bus?' },
-        { pt: 'Preciso de ajuda, por favor', pron: 'Se lee: "Presizu de ayúda, por favor"', es: 'Necesito ayuda, por favor' },
-        { pt: 'Onde tem uma farmácia perto?', pron: 'Se lee: "Ondi tein uma farmásia pertu"', es: '¿Dónde hay una farmacia cerca?' },
-        { pt: 'Estou perdido, procuro meu grupo do Chile', pron: 'Se lee: "Estóu peryídu, prokurú meu grupu du Shili"', es: 'Estoy perdido, busco a mi grupo de Chile' }
-      ]
-    };
-
-    function speakPortuguese(text) {
-      if (!('speechSynthesis' in window)) return;
-      stopModalNarration();
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      if (selectedBrazilianVoice) {
-        utter.voice = selectedBrazilianVoice;
-        utter.lang = selectedBrazilianVoice.lang;
-      } else {
-        utter.lang = 'pt-BR';
-      }
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
-    }
-
-    function renderPtCategory(cat, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll('.pt-tab-btn').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-      const list = document.getElementById('ptPhrasesList');
-      list.innerHTML = '';
-      ptData[cat].forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'pt-phrase-card';
-        card.innerHTML = `
-          <div class="pt-phrase-info">
-            <div class="pt-word">${item.pt}</div>
-            <div class="pt-pron">${item.pron}</div>
-            <div class="pt-es">🇨🇱 ${item.es}</div>
-          </div>
-          <button type="button" class="pt-speak-btn" aria-label="Escuchar pronunciación">🔊 Oír</button>
-        `;
-        card.querySelector('.pt-speak-btn').addEventListener('click', () => speakPortuguese(item.pt));
-        list.appendChild(card);
-      });
-    }
-
-    renderPtCategory('saludos');
-
-    // ==========================================
-    // 6. MAQUETA 3D INTERACTIVA DE BALNEÁRIO CAMBORIÚ
-    // ==========================================
-    const map3dSpots = [
-      {
-        num: 1,
-        icon: '🏨',
-        x: '56%',
-        y: '34%',
-        day: 'Base • 7 Noches',
-        title: '🏨 Hotel Plaza Camboriú',
-        desc: 'Ubicado en Av. Brasil 1410, pleno corazón de Balneário Camboriú, a solo 2 cuadras de la Playa Central y rodeado de tiendas.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Hotel+Plaza+Camboriu+Av+Brasil+1410+Balneario+Camboriu'
-      },
-      {
-        num: 2,
-        icon: '🍺',
-        x: '14%',
-        y: '34%',
-        day: 'Día 2 • Mié 16 Dic',
-        title: '🍺 Blumenau & Cascata Carolina',
-        desc: 'Excursión al Valle Europeo con arquitectura típica alemana, almuerzo en Vila Germânica y tarde de naturaleza en Cascata Carolina.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Parque+Vila+Germanica+Blumenau+SC'
-      },
-      {
-        num: 3,
-        icon: '🎢',
-        x: '42%',
-        y: '11%',
-        day: 'Día 3 • Jue 17 Dic',
-        title: '🎢 Parque Beto Carrero World',
-        desc: 'Ubicado en Penha (35 km al norte). El parque temático más grande de Latinoamérica, con montañas rusas, áreas DreamWorks y el show Hot Wheels.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Beto+Carrero+World+Penha+SC'
-      },
-      {
-        num: 4,
-        icon: '🕯️',
-        x: '47%',
-        y: '89%',
-        day: 'Día 3 • Noche Jue 17',
-        title: '🕯️ Cena de Velas en Itapema',
-        desc: 'Balneario vecino ubicado al sur de Camboriú donde el curso disfrutará una cena temática especial junto al mar.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Itapema+Santa+Catarina+Brasil'
-      },
-      {
-        num: 5,
-        icon: '🏖️',
-        x: '62%',
-        y: '46%',
-        day: 'Día 4 • Vie 18 Dic',
-        title: '🏖️ Playa Central & Walking Tour',
-        desc: 'Extensa bahía rodeada de los rascacielos más altos de Sudamérica, con actividades grupales en la arena y recorrido por la costanera.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Praia+Central+Balneario+Camboriu'
-      },
-      {
-        num: 6,
-        icon: '🚀',
-        x: '33%',
-        y: '62%',
-        day: 'Día 5 • Sáb 19 Dic',
-        title: '🚀 Space Adventure & Multiparque',
-        desc: 'Exhibición oficial con piezas reales de misiones de la NASA y jornada recreativa en parque acuático antes de la Disco Flúor.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Space+Adventure+Balneario+Camboriu'
-      },
-      {
-        num: 7,
-        icon: '🚡',
-        x: '64%',
-        y: '58%',
-        day: 'Día 6 • Dom 20 Dic',
-        title: '🚡 Parque Unipraias & Trineo Youhooo!',
-        desc: 'Teleférico que cruza sobre la Mata Atlántica del Morro da Aguada con vistas panorámicas de toda la bahía y bajada en trineo de montaña.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Parque+Unipraias+Balneario+Camboriu'
-      },
-      {
-        num: 8,
-        icon: '✝️',
-        x: '37%',
-        y: '24%',
-        day: 'Día 6 • Noche Dom 20',
-        title: '✝️ Monumento Cristo Luz',
-        desc: 'Mirador en lo alto del Morro de la Cruz con vista nocturna iluminada de toda la ciudad, espectáculo de luces y cena grupal.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Cristo+Luz+Balneario+Camboriu'
-      },
-      {
-        num: 9,
-        icon: '🏴‍☠️',
-        x: '71%',
-        y: '72%',
-        day: 'Día 7 • Lun 21 Dic',
-        title: '🏴‍☠️ Barco Pirata & Playa Laranjeiras',
-        desc: 'Travesía animada en galeón pirata por la bahía hasta desembarcar en Playa Laranjeiras, famosa por sus aguas calmas y cristalinas.',
-        maps: 'https://www.google.com/maps/search/?api=1&query=Praia+de+Laranjeiras+Balneario+Camboriu'
-      }
-    ];
-
-    let activeSpotIdx = 0;
-    let mapRotX = 46;
-    let mapRotZ = -22;
-    let mapScale = 1.02;
-    let isFlat2D = false;
-
-    const mapBoard = document.getElementById('map3dBoard');
-    const mapViewport = document.getElementById('map3dViewport');
-    const pinsContainer = document.getElementById('map3dPinsContainer');
-
-    function applyMapTransform() {
-      mapBoard.style.transform = `scale(${mapScale}) rotateX(${mapRotX}deg) rotateZ(${mapRotZ}deg)`;
-    }
-
-    function renderMap3DPins() {
-      pinsContainer.innerHTML = '';
-      map3dSpots.forEach((spot, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pin-3d' + (idx === activeSpotIdx ? ' active' : '');
-        btn.style.left = spot.x;
-        btn.style.top = spot.y;
-        btn.setAttribute('aria-label', spot.title);
-        btn.innerHTML = `<span class="pin-3d-visual">${spot.icon}<span class="pin-num-tag">${spot.num}</span></span>`;
-
-        btn.addEventListener('pointerdown', (e) => {
-          e.stopPropagation();
-        });
-        btn.addEventListener('pointerup', (e) => {
-          e.stopPropagation();
-          selectMapSpot(idx);
-        });
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          selectMapSpot(idx);
-        });
-
-        pinsContainer.appendChild(btn);
-      });
-    }
-
-    function selectMapSpot(idx) {
-      activeSpotIdx = idx;
-      const spot = map3dSpots[idx];
-      document.getElementById('spotDayBadge').textContent = spot.day;
-      document.getElementById('spotTitle').textContent = spot.title;
-      document.getElementById('spotDesc').textContent = spot.desc;
-      document.getElementById('spotMapsLink').href = spot.maps;
-
-      document.querySelectorAll('.pin-3d').forEach((el, i) => {
-        el.classList.toggle('active', i === idx);
-      });
-    }
-
-    function stepMapSpot(delta) {
-      const next = (activeSpotIdx + delta + map3dSpots.length) % map3dSpots.length;
-      selectMapSpot(next);
-    }
-
-    function toggleMapPerspective() {
-      const btn = document.getElementById('btnTogglePerspective');
-      isFlat2D = !isFlat2D;
-      if (isFlat2D) {
-        mapRotX = 0;
-        mapRotZ = 0;
-        mapScale = 0.96;
-        btn.textContent = '3D';
-      } else {
-        mapRotX = 46;
-        mapRotZ = -22;
-        mapScale = 1.02;
-        btn.textContent = '2D';
-      }
-      applyMapTransform();
-    }
-
-    function zoomMap3D(delta) {
-      mapScale = Math.min(1.85, Math.max(0.7, mapScale + delta));
-      applyMapTransform();
-    }
-
-    function resetMap3D() {
-      isFlat2D = false;
-      document.getElementById('btnTogglePerspective').textContent = '2D';
-      mapRotX = 46;
-      mapRotZ = -22;
-      mapScale = 1.02;
-      applyMapTransform();
-    }
-
-    let isDraggingMap = false;
-    let dragStartX = 0;
-    let dragStartY = 0;
-    let initialPinchDist = null;
-    let initialPinchScale = 1.02;
-
-    function getTouchDistance(t1, t2) {
-      const dx = t1.clientX - t2.clientX;
-      const dy = t1.clientY - t2.clientY;
-      return Math.hypot(dx, dy);
-    }
-
-    mapViewport.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 2) {
-        isDraggingMap = false;
-        initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
-        initialPinchScale = mapScale;
-        mapBoard.classList.add('dragging');
-      } else if (e.touches.length === 1 && !e.target.closest('.pin-3d') && !e.target.closest('.hud-btn')) {
-        isDraggingMap = true;
-        dragStartX = e.touches[0].clientX;
-        dragStartY = e.touches[0].clientY;
-        mapBoard.classList.add('dragging');
-      }
-    }, { passive: true });
-
-    mapViewport.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 2 && initialPinchDist) {
-        const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
-        const ratio = currentDist / initialPinchDist;
-        mapScale = Math.min(1.85, Math.max(0.7, initialPinchScale * ratio));
-        applyMapTransform();
-      } else if (e.touches.length === 1 && isDraggingMap) {
-        const dx = e.touches[0].clientX - dragStartX;
-        const dy = e.touches[0].clientY - dragStartY;
-        dragStartX = e.touches[0].clientX;
-        dragStartY = e.touches[0].clientY;
-
-        mapRotZ = Math.max(-75, Math.min(75, mapRotZ + dx * 0.45));
-        mapRotX = Math.max(0, Math.min(68, mapRotX - dy * 0.45));
-        applyMapTransform();
-      }
-    }, { passive: true });
-
-    mapViewport.addEventListener('touchend', (e) => {
-      if (e.touches.length < 2) {
-        initialPinchDist = null;
-      }
-      if (e.touches.length === 0) {
-        isDraggingMap = false;
-        mapBoard.classList.remove('dragging');
-      }
-    });
-
-    mapViewport.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.pin-3d') || e.target.closest('.hud-btn')) return;
-      isDraggingMap = true;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-      mapBoard.classList.add('dragging');
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isDraggingMap) return;
-      const dx = e.clientX - dragStartX;
-      const dy = e.clientY - dragStartY;
-      dragStartX = e.clientX;
-      dragStartY = e.clientY;
-
-      mapRotZ = Math.max(-75, Math.min(75, mapRotZ + dx * 0.45));
-      mapRotX = Math.max(0, Math.min(68, mapRotX - dy * 0.45));
-      applyMapTransform();
-    });
-
-    window.addEventListener('mouseup', () => {
-      if (isDraggingMap) {
-        isDraggingMap = false;
-        mapBoard.classList.remove('dragging');
-      }
-    });
-
-    renderMap3DPins();
-    selectMapSpot(0);
-    applyMapTransform();
-
-    // ==========================================
-    // 7. VOZ EN OFF BILINGÜE (ESPAÑOL LATINO NEUTRO -> PORTUGUÉS BRASILEÑO)
-    // ==========================================
-    const modalNarrations = {
-      modalViaje: {
-        es: '¡Hola! Aquí tienes los horarios oficiales de tus vuelos con SKY Airline del quince al veintidós de diciembre, los datos del Hotel Plaza Camboriú y el itinerario completo día por día con Turismo Rai Trai. Te invitamos a leer toda esta información con calma, porque es muy importante y se mantiene actualizada.',
-        pt: 'Olá! Aqui você encontra os horários oficiais dos seus voos com a SKY Airline de quinze a vinte e dois de dezembro, os dados do Hotel Plaza Camboriú e o roteiro completo dia a dia com a Turismo Rai Trai. Convidamos você a ler todas essas informações com calma, pois são muito importantes e estão sempre atualizadas.'
-      },
-      modalMaleta: {
-        es: '¡Atención con tu equipaje! Aquí encontrarás los pesos máximos permitidos de veintitrés kilos en bodega y cinco en cabina, los artículos prohibidos en el aeropuerto, el botiquín recomendado y las normas de convivencia del curso. Por favor lee cada punto con mucha atención, ya que esta guía es fundamental y se va actualizando.',
-        pt: 'Atenção com a sua bagagem! Aqui você encontra os pesos máximos permitidos de vinte e três quilos despachados e cinco na cabine, os itens proibidos no aeroporto, o kit de primeiros socorros e as regras de convivência da turma. Leia cada ponto com muita atenção, pois este guia é fundamental e está sempre atualizado.'
-      },
-      modalPrex: {
-        es: '¡Muy importante sobre tu dinero en Brasil! Aquí te explicamos cómo configurar la aplicación PREX con la cuenta de tu apoderado para pagar con código QR PIX, además de la sugerencia de cuánto llevar en reales en billetes chicos y en tarjeta. Te invitamos a leer toda la información con detalle, ya que es clave para tu viaje y se mantiene actualizada.',
-        pt: 'Muito importante sobre o seu dinheiro no Brasil! Aqui explicamos como configurar o aplicativo PREX com a conta do seu responsável para pagar com código QR PIX, além da sugestão de quanto levar em reais em notas trocadas e no cartão. Leia todas as informações com atenção, pois são essenciais para a sua viagem e estão sempre atualizadas.'
-      },
-      modalRoaming: {
-        es: '¡Excelentes noticias! Todos los permisos notariales del curso ya están firmados y listos. En esta ventana revisa el resguardo de tu cédula de identidad vigente y los pasos para activar el roaming de datos antes de salir de Chile. Lee toda esta sección con calma, porque es muy importante y se actualiza constantemente.',
-        pt: 'Ótimas notícias! Todas as autorizações de viagem da turma já estão assinadas e prontas. Nesta janela confira os cuidados com o seu documento de identidade e os passos para ativar o roaming de dados antes de sair do Chile. Leia toda esta seção com calma, pois é muito importante e se atualiza constantemente.'
-      },
-      modalClima: {
-        es: '¡Prepárate para el clima tropical de Camboriú! Aquí puedes ver la temperatura y el pronóstico en vivo, además de consejos sobre la humedad, las lluvias pasajeras de verano y la ropa ideal que debes empacar. Te invitamos a leer toda esta guía con atención, ya que es muy útil y se actualiza en tiempo real.',
-        pt: 'Prepare-se para o clima tropical de Camboriú! Aqui você pode ver a temperatura e a previsão ao vivo, além de dicas sobre a umidade, as chuvas passageiras de verão e as roupas ideais para levar na mala. Leia todo este guia com atenção, pois é muito útil e se atualiza em tempo real.'
-      },
-      modalPortugues: {
-        es: '¡Bienvenido a tu guía rápida de portugués! Aquí tienes treinta y dos frases esenciales organizadas por categoría para saludar, pedir comida, pagar con PIX o pedir ayuda, cada una con su pronunciación y audio. Te invitamos a explorar y practicar toda esta información, que siempre se mantiene actualizada para tu viaje.',
-        pt: 'Bem-vindo ao seu guia rápido de português! Aqui você tem trinta e duas frases essenciais organizadas por categoria para cumprimentar, pedir comida, pagar com PIX ou pedir ajuda, cada uma com pronúncia e áudio. Explore e pratique todas essas informações, que estão sempre atualizadas para a sua viagem.'
-      },
-      modalMapa3D: {
-        es: '¡Explora el mapa en tres dimensiones de Balneário Camboriú! Usa dos dedos para acercar o alejar y toca cada uno de los nueve puntos para descubrir el hotel, las playas y todos los parques que visitarán día a día. Revisa cada parada con calma, porque esta guía es muy útil y se mantiene actualizada.',
-        pt: 'Explore o mapa em três dimensões de Balneário Camboriú! Use dois dedos para aproximar ou afastar e toque em cada um dos nove pontos para descobrir o hotel, as praias e todos os parques que vocês vão visitar dia a dia. Confira cada parada com calma, pois este guia é muito útil e está sempre atualizado.'
-      }
-    };
-
-    let selectedLatinVoice = null;
-    let selectedBrazilianVoice = null;
-    let isNarrationSpeaking = false;
-    let narrationSessionId = 0;
-
-    function loadPreferredVoices() {
-      if (!('speechSynthesis' in window)) return;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return;
-
-      const latinPatterns = [
-        /paulina/i, /dalia/i, /sabina/i, /paloma/i, /camila/i,
-        /google español de estados unidos/i, /google español.*latino/i,
-        /es-MX/i, /es-US/i, /es-419/i, /es-CL/i, /es-CO/i, /es-AR/i
-      ];
-      for (const pattern of latinPatterns) {
-        const match = voices.find(v => pattern.test(v.name) || pattern.test(v.lang));
-        if (match) {
-          selectedLatinVoice = match;
-          break;
-        }
-      }
-      if (!selectedLatinVoice) {
-        selectedLatinVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es')) || null;
-      }
-
-      const brPatterns = [
-        /luciana/i, /francisca/i, /thalita/i, /camila/i,
-        /google português do brasil/i, /pt-BR/i
-      ];
-      for (const pattern of brPatterns) {
-        const match = voices.find(v => pattern.test(v.name) || pattern.test(v.lang));
-        if (match) {
-          selectedBrazilianVoice = match;
-          break;
-        }
-      }
-      if (!selectedBrazilianVoice) {
-        selectedBrazilianVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('pt')) || null;
-      }
-    }
-
-    if ('speechSynthesis' in window) {
-      loadPreferredVoices();
-      window.speechSynthesis.onvoiceschanged = loadPreferredVoices;
-    }
-
-    function updateVoiceButtonsUI(speaking) {
-      isNarrationSpeaking = speaking;
-      document.querySelectorAll('.voice-modal-btn').forEach(btn => {
-        if (speaking) {
-          btn.classList.add('speaking');
-          btn.textContent = '🔇';
-          btn.title = 'Silenciar voz en off';
-        } else {
-          btn.classList.remove('speaking');
-          btn.textContent = '🔊';
-          btn.title = 'Escuchar resumen (ES + PT)';
-        }
-      });
-    }
-
-    function stopModalNarration() {
-      narrationSessionId++;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      updateVoiceButtonsUI(false);
-    }
-
-    function speakModalSummary(modalId) {
-      if (!('speechSynthesis' in window)) return;
-      const script = modalNarrations[modalId];
-      if (!script) return;
-
-      stopModalNarration();
-      const session = narrationSessionId;
-
-      if (!selectedLatinVoice || !selectedBrazilianVoice) {
-        loadPreferredVoices();
-      }
-
-      const utterEs = new SpeechSynthesisUtterance(script.es);
-      if (selectedLatinVoice) {
-        utterEs.voice = selectedLatinVoice;
-        utterEs.lang = selectedLatinVoice.lang;
-      } else {
-        utterEs.lang = 'es-MX';
-      }
-      utterEs.rate = 0.96;
-      utterEs.pitch = 1.04;
-
-      const utterPt = new SpeechSynthesisUtterance(script.pt);
-      if (selectedBrazilianVoice) {
-        utterPt.voice = selectedBrazilianVoice;
-        utterPt.lang = selectedBrazilianVoice.lang;
-      } else {
-        utterPt.lang = 'pt-BR';
-      }
-      utterPt.rate = 0.95;
-      utterPt.pitch = 1.04;
-
-      utterEs.onstart = () => {
-        if (session === narrationSessionId) updateVoiceButtonsUI(true);
-      };
-
-      utterEs.onend = () => {
-        if (session !== narrationSessionId) return;
-        setTimeout(() => {
-          if (session === narrationSessionId && isAnyModalOpen()) {
-            window.speechSynthesis.speak(utterPt);
-          }
-        }, 380);
-      };
-
-      utterEs.onerror = () => {
-        if (session === narrationSessionId) updateVoiceButtonsUI(false);
-      };
-
-      utterPt.onend = () => {
-        if (session === narrationSessionId) updateVoiceButtonsUI(false);
-      };
-
-      utterPt.onerror = () => {
-        if (session === narrationSessionId) updateVoiceButtonsUI(false);
-      };
-
-      window.speechSynthesis.speak(utterEs);
-    }
-
-    function toggleModalNarration(modalId) {
-      if (isNarrationSpeaking) {
-        stopModalNarration();
-      } else {
-        speakModalSummary(modalId);
-      }
-    }
-
-    // ==========================================
-    // 8. CRONÓMETRO EN RETROCESO + CORTINA CARRUSEL DINÁMICA
-    // ==========================================
-    const targetDate = new Date('2026-12-15T11:00:00-03:00').getTime();
-    const flightDayStartTs = new Date('2026-12-15T00:00:00-03:00').getTime();
-
-    const daysEl = document.getElementById('days');
-    const hoursEl = document.getElementById('hours');
-    const minutesEl = document.getElementById('minutes');
-    const secondsEl = document.getElementById('seconds');
-    const headerEl = document.getElementById('countdownHeader');
-    const marqueeTrackEl = document.getElementById('marqueeTrack');
-    let lastMarqueeText = '';
-
-    function setMarqueeMessage(msg) {
-      if (msg === lastMarqueeText) return;
-      lastMarqueeText = msg;
-      marqueeTrackEl.innerHTML = `
-        <span class="marquee-item">${msg}</span>
-        <span class="marquee-item">${msg}</span>
-      `;
-    }
-
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const distance = targetDate - now;
-
-      if (now >= flightDayStartTs) {
-        activateFlightDayCelebration();
-      }
-
-      if (distance <= 0) {
-        daysEl.textContent = '00';
-        hoursEl.textContent = '00';
-        minutesEl.textContent = '00';
-        secondsEl.textContent = '00';
-        headerEl.textContent = '🎉 ¡HOY VOLAMOS A CAMBORIÚ! 🛫';
-        setMarqueeMessage('🥳🎉 ¡LLEGÓ EL GRAN DÍA IV° MEDIO A! ✈️🇧🇷 Nos vemos en Terminal 2, Puerta 4 a las 11:45 hrs • ¡A disfrutar Brasil! 🏖️🎊');
-        return;
-      }
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-      daysEl.textContent = String(days).padStart(2, '0');
-      hoursEl.textContent = String(hours).padStart(2, '0');
-      minutesEl.textContent = String(minutes).padStart(2, '0');
-      secondsEl.textContent = String(seconds).padStart(2, '0');
-
-      if (days === 0) {
-        headerEl.textContent = '🎉 ¡HOY ES EL VUELO A BRASIL! ✈️';
-        setMarqueeMessage('🥳🎉 ¡HOY VOLAMOS A CAMBORIÚ! ✈️ Documentos y cédula en mano • Terminal 2, Puerta 4 a las 11:45 hrs 🇧🇷🏖️');
-      } else if (days === 1) {
-        headerEl.textContent = '🔥 ¡MAÑANA VOLAMOS A CAMBORIÚ!';
-        setMarqueeMessage('🚀🔥 ¡MAÑANA DESPEGAMOS A BRASIL! ✈️🧳 Revisa tu cédula vigente, cargador, app PREX y descansa bien hoy 🇧🇷🌴');
-      } else if (days <= 6) {
-        headerEl.textContent = '🚀 ¡CUENTA REGRESIVA FINAL!';
-        setMarqueeMessage(`🔥🎉 ¡FALTAN SOLO ${days} DÍAS PARA BRASIL! ✈️ Deberes escolares al día 📚 y últimos detalles de maleta con tus apoderados 🧳🇧🇷`);
-      } else if (days <= 11) {
-        headerEl.textContent = '⏳ ¡ÚLTIMA SEMANA ANTES DEL VIAJE!';
-        setMarqueeMessage(`⏳🚀 ¡ENTRAMOS EN LA ÚLTIMA SEMANA (${days} DÍAS)! ✈️ Cierra con éxito tus últimas pruebas y trabajos 📚 para disfrutar Camboriú al 100% 🏖️🎉`);
-      } else {
-        headerEl.textContent = '✈️ FALTAN PARA EL VUELO';
-        setMarqueeMessage(`🔥✈️ ¡YA SOLO FALTAN 2 SEMANAS (${days} DÍAS)! 🇧🇷 Sigamos preparándonos con emoción sin descuidar notas, trabajos ni exámenes 📚🎓🏖️`);
-      }
-    }
-
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-
-    // ==========================================
-    // 9. CONTROL DE VENTANAS EMERGENTES (MODALES)
-    // ==========================================
-    function openModal(modalId) {
-      polarBubble.classList.remove('visible');
-      pauseMusicForModal();
-      if (modalId === 'modalClima') {
-        loadCamboriuWeather();
-      }
-      const modal = document.getElementById(modalId);
-      if (modal) {
-        modal.classList.add('active');
-        speakModalSummary(modalId);
-      }
-    }
-
-    function closeModal(modalId) {
-      stopModalNarration();
-      const modal = document.getElementById(modalId);
-      if (modal) modal.classList.remove('active');
-      resumeMusicAfterModal();
-    }
-
-    function closeOnBackdrop(event, modalId) {
-      if (event.target.id === modalId) {
-        closeModal(modalId);
-      }
-    }
-  </script>
-</body>
-</html>
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault
